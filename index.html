@@ -851,7 +851,7 @@ header.board .plaque{font-size:11px!important;padding:2px 10px!important;letter-
 .bhm{position:absolute;z-index:35;display:flex;gap:6px;transform:translate(-50%,-115%);animation:bhmin .18s cubic-bezier(.3,1.5,.5,1)}
 .bhm button{display:flex;flex-direction:column;align-items:center;gap:1px;width:58px;padding:6px 0 4px;border:2px solid #ffe27a;border-radius:12px;background:rgba(30,24,50,.92);color:#fff;font-size:20px;box-shadow:0 3px 10px #0008}.bhm small{font-size:10px;font-weight:800}
 @keyframes bhmin{0%{transform:translate(-50%,-90%) scale(.6);opacity:0}100%{transform:translate(-50%,-115%) scale(1);opacity:1}}
-.bskb{min-height:42px!important;padding:5px 8px!important;gap:7px!important;position:relative}.bskb i{width:26px!important;font-size:20px!important}.bskb b{font-size:13px!important}.bskb u{font-size:10px!important;margin-left:4px}.bskb span{display:flex!important;align-items:center;flex-wrap:wrap}.bskb em{font-size:11px!important;padding:2px 6px!important}
+.bskb{min-height:42px!important;padding:5px 8px!important;gap:7px!important;position:relative}.bskb>i{width:26px!important;font-size:20px!important}.bskb b{font-size:13px!important}.bskb u{font-size:10px!important;margin-left:4px}.bskb span{display:flex!important;align-items:center;flex-wrap:wrap}.bskb em{font-size:11px!important;padding:2px 6px!important}
 .bsks{gap:4px!important}.bcard{padding:8px!important;width:min(300px,calc(100vw - 20px))!important}.bch b{font-size:15px!important}.bch small{font-size:10.5px!important}
 .bsktip{position:absolute;left:8px;right:8px;transform:translateY(-100%);z-index:3;padding:8px 10px;border-radius:12px;background:rgba(30,20,60,.96);color:#fff;font-size:12px;line-height:1.45;box-shadow:0 4px 14px #0008;pointer-events:none}.bsktip b{display:block;color:#ffe27a;font-size:13px}.bsktip small{display:block;color:#c8b8ff;font-size:11px;margin-top:3px}
 .bme .bmhp,.bme .bmsg2{height:17px!important;margin:3px 0!important;overflow:hidden}.bme .bmhp span,.bme .bmsg2 span{font-size:10.5px!important;line-height:17px!important;display:block;top:0}.bme{width:118px;padding:4px 6px 5px!important}
@@ -1011,7 +1011,7 @@ header.board .plaque{font-size:11px!important;padding:2px 10px!important;letter-
 .bauto.on{background:linear-gradient(#5ac85a,#2a8a2a);border-color:#cfffcf;box-shadow:0 0 14px #7cf09a;animation:bpulse 1.6s ease-in-out infinite}
 .bsks{display:flex;flex-direction:column;gap:6px;margin-top:8px;max-height:46vh;overflow:auto}
 .bsks button{display:flex;align-items:center;gap:8px;border:2px solid #b8a0ff;border-radius:12px;background:#fff;padding:7px 9px;text-align:left;color:#2a1a50}
-.bsks button i{font-size:26px;font-style:normal}.bsks button span{flex:1}.bsks button b{display:block;font-size:15px}.bsks button small{display:block;font-size:11.5px;color:#6a5a8a;line-height:1.3}
+.bsks button>i{font-size:26px;font-style:normal}.bsks button span{flex:1}.bsks button b{display:block;font-size:15px}.bsks button small{display:block;font-size:11.5px;color:#6a5a8a;line-height:1.3}
 .bsks button em{font-style:normal;font-weight:900;font-size:13px;background:#2a7ae8;color:#fff;border-radius:8px;padding:3px 7px}
 .bsks button.ult{border-color:#ff7ab0;background:#fff4f8}.bsks button.ult em{background:#d8306a}
 .bsks button.no{opacity:.5;filter:grayscale(.5)}
@@ -1042,7 +1042,7 @@ header.board .plaque{font-size:11px!important;padding:2px 10px!important;letter-
 
 #vgb .bsks{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin-top:8px;max-height:46vh;overflow-y:auto;overflow-x:hidden}
 #vgb .bsks .bskb{display:flex;flex-direction:row;align-items:center;gap:9px;width:100%;max-width:none;flex:none;box-sizing:border-box;min-height:56px;padding:7px 9px;border:2px solid #b8a0ff;border-radius:12px;background:#fff;text-align:left;color:#2a1a50;writing-mode:horizontal-tb}
-#vgb .bsks .bskb i{flex:none;width:34px;font-size:26px;font-style:normal;text-align:center}
+#vgb .bsks .bskb>i{flex:none;width:34px;font-size:26px;font-style:normal;text-align:center}
 #vgb .bsks .bskb span{flex:1;min-width:0;display:block}
 #vgb .bsks .bskb b{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:15px}
 #vgb .bsks .bskb u{text-decoration:none;font-size:11px;font-weight:900;padding:1px 7px;border-radius:999px;background:#eceaf4;color:#6a6080}
@@ -1119,28 +1119,28 @@ header.board .plaque{font-size:11px!important;padding:2px 10px!important;letter-
 .ttree path.nx{stroke:#ffffff80;stroke-dasharray:5 5}
 .ttree path.on{stroke:var(--c);filter:drop-shadow(0 0 3px var(--c))}
 .tn{position:absolute;transform:translateX(-50%);width:23%;max-width:96px;border:0;background:none;color:#fff;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.tn i{position:relative;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;font-style:normal;background:#1a2238;border:3px solid #ffffff30;filter:grayscale(.85) brightness(.75);transition:transform .15s}
-.tn.pas i{border-radius:14px}
-.tn.end i{border-style:dashed;border-color:#ffd84a99}
-.tn.ult i{width:62px;height:62px;font-size:30px;border-radius:20px;border-width:4px;border-style:double}
-.tn i em{position:absolute;top:-6px;right:-8px;min-width:20px;height:20px;border-radius:10px;background:#ffd84a;color:#3a2008;font-size:12px;font-weight:900;font-style:normal;display:flex;align-items:center;justify-content:center;padding:0 4px;box-shadow:0 1px 3px #0008;filter:none}
+.tn>i{position:relative;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;font-style:normal;background:#1a2238;border:3px solid #ffffff30;filter:grayscale(.85) brightness(.75);transition:transform .15s}
+.tn.pas>i{border-radius:14px}
+.tn.end>i{border-style:dashed;border-color:#ffd84a99}
+.tn.ult>i{width:62px;height:62px;font-size:30px;border-radius:20px;border-width:4px;border-style:double}
+.tn>i em{position:absolute;top:-6px;right:-8px;min-width:20px;height:20px;border-radius:10px;background:#ffd84a;color:#3a2008;font-size:12px;font-weight:900;font-style:normal;display:flex;align-items:center;justify-content:center;padding:0 4px;box-shadow:0 1px 3px #0008;filter:none}
 .tn b{font-size:11px;font-weight:900;line-height:1.15;text-align:center;opacity:.65;word-break:keep-all;max-width:100%;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .tn u{display:flex;gap:3px;text-decoration:none;height:8px;align-items:center}
 .tn u s{width:7px;height:7px;border-radius:50%;background:#ffffff30;text-decoration:none}
 .tn u s.on{background:var(--c);box-shadow:0 0 4px var(--c)}
 .tn u.tmx{font-size:9px;font-weight:900;color:#ffe9a8;height:auto}
-.tn.can i{filter:none;border-color:var(--c);box-shadow:0 0 0 3px #0006,0 0 14px var(--c);animation:skc 1.4s ease-in-out infinite}
+.tn.can>i{filter:none;border-color:var(--c);box-shadow:0 0 0 3px #0006,0 0 14px var(--c);animation:skc 1.4s ease-in-out infinite}
 .tn.can b{opacity:1}
-.tn.has i{filter:none;background:radial-gradient(circle,#fff5,var(--c));border-color:#fff;box-shadow:0 0 14px var(--c)}
+.tn.has>i{filter:none;background:radial-gradient(circle,#fff5,var(--c));border-color:#fff;box-shadow:0 0 14px var(--c)}
 .tn.has b{opacity:1;color:#ffe9a8}
-.tn.has.up i:after{content:'⬆';position:absolute;bottom:-5px;right:-6px;width:18px;height:18px;border-radius:50%;background:#4ad86a;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px #0008}
-.tn.sel i{transform:scale(1.12);outline:3px solid #fff;outline-offset:2px}
+.tn.has.up>i:after{content:'⬆';position:absolute;bottom:-5px;right:-6px;width:18px;height:18px;border-radius:50%;background:#4ad86a;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px #0008}
+.tn.sel>i{transform:scale(1.12);outline:3px solid #fff;outline-offset:2px}
 .skdet .tnow{display:inline-block;background:#3a6ad0;color:#fff;border-radius:6px;padding:0 6px;font-size:12px;margin-right:2px}
 .skdet .tnext{color:#2a6a2a;font-size:14px}
 .skdet .tnext span{display:inline-block;background:#4ab84a;color:#fff;border-radius:6px;padding:0 6px;font-size:12px;margin-right:2px}
 .skdet .skup{width:100%;padding:11px;border:0;border-radius:12px;background:linear-gradient(#5ad86a,#2a9a3a);color:#fff;font-size:15px;font-weight:900;box-shadow:0 3px 0 #1a6a2a}
 .skdet .skdh small{font-size:12px;color:#8a6a3a;font-weight:800}
-@media(max-width:360px){.tn i{width:46px;height:46px;font-size:22px}.tn.ult i{width:54px;height:54px}.tn b{font-size:10px}}
+@media(max-width:360px){.tn>i{width:46px;height:46px;font-size:22px}.tn.ult>i{width:54px;height:54px}.tn b{font-size:10px}}
 
 /* ===== 마을 시계 · 밤 · 속마음 · 여관 · 주민등록증 · 대장간 ===== */
 .vgclk{position:absolute;right:8px;top:calc(56px + env(safe-area-inset-top));z-index:6;display:flex;align-items:center;gap:5px;padding:4px 9px 4px 6px;border-radius:12px;background:rgba(255,250,235,.88);color:#4a2e08;font-size:12.5px;font-weight:900;box-shadow:0 2px 6px #0004;pointer-events:none;transition:background .6s,color .6s}
@@ -7143,7 +7143,7 @@ function buildBattle(opt){var T=THREE,HORDE=!opt.pool&&!opt.boss&&!window.WAR_ON
  if(!opt.place)for(var i=mc.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),tmp=mc[i];mc[i]=mc[j];mc[j]=tmp}
  var BS={r1:.98,r2:1.08,f3:.96,f4:1.06,d4:1.05,d5:1.15,p6:1.0};
  pool.forEach(function(k,i){var c=mc[i];if(!c)return;var d=MON[k],S=d.bs||BS[k]||1,g=CH.mon3d(T,k,true);g.scale.setScalar(S);g.traverse(function(o){if(o.isMesh&&o.material!==m3mats(T).ol)o.castShadow=true});sc.add(g);
-  var u={k:k,d:d,nm:d.nm,lv:d.lv,x:c[0],z:c[1],f:[0,1],hp:d.hp,max:d.hp,atk:d.atk,def:d.def,mv:d.mv,stun:0,g:g,S:S,sh:blob(),id:i,an:{},eva:d.eva||0,luk:d.luk||0,sg:d.sk?(d.sg0!=null?d.sg0:Math.floor(Math.random()*30)):0,sgr:d.sgr||0,cdm:{},boss:!!d.boss,mp:d.mpMax||0,mpMax:d.mpMax||0};if(opt.kind==='den'&&!d.boss){u.atk=Math.round(u.atk*1.2);u.def=Math.round(u.def*1.1)}/* 11/20 #29: 늑대왕 맵의 일반 늑대 공격 +20% · 방어 +10% */u.sh.scale.setScalar(S*1.1);B.units.push(u)});
+  var u={k:k,d:d,nm:d.nm,lv:d.lv,x:c[0],z:c[1],f:[0,1],hp:d.hp,max:d.hp,atk:d.atk,def:d.def,mv:d.mv,stun:0,g:g,S:S,sh:blob(),id:i,an:{},eva:d.eva||0,luk:d.luk||0,sg:d.sk?(d.sg0!=null?d.sg0:Math.floor(Math.random()*30)):0,sgr:d.sgr||0,cdm:{},boss:!!d.boss,mp:d.mpMax||0,mpMax:d.mpMax||0};/* 11-30 선생님: 여왕거미 보스전 — 여왕 방어 +4, 함께 나오는 몬스터 방어 +2 (동굴 일반 전투는 그대로) */if(opt.kind==='nest'){u.def+=(k==='qs15'?4:2)}if(opt.kind==='den'&&!d.boss){u.atk=Math.round(u.atk*1.2);u.def=Math.round(u.def*1.1)}/* 11/20 #29: 늑대왕 맵의 일반 늑대 공격 +20% · 방어 +10% */u.sh.scale.setScalar(S*1.1);B.units.push(u)});
  B.units.forEach(function(u){if(u.hero)return;var dx=H.x-u.x,dz=H.z-u.z;u.f=Math.abs(dx)>Math.abs(dz)?[Math.sign(dx),0]:[0,Math.sign(dz)||1];u.wx=wx(u.x);u.wz=wz(u.z);u.wy=top(u.x,u.z)});
  H.wx=wx(H.x);H.wz=wz(H.z);H.wy=top(H.x,H.z);H.f=[0,-1];if(PA){PA.wx=wx(PA.x);PA.wz=wz(PA.z);PA.wy=top(PA.x,PA.z);PA.f=[0,-1]}
  /* 화면 위 체력바 */
@@ -7165,7 +7165,7 @@ function buildBattle(opt){var T=THREE,HORDE=!opt.pool&&!opt.boss&&!window.WAR_ON
    var cells=[];for(var r=1;r<=5&&cells.length<n;r++)for(var dx=-r;dx<=r;dx++)for(var dz=-r;dz<=r;dz++){if(Math.abs(dx)+Math.abs(dz)!==r||cells.length>=n)continue;var x=q.x+dx,z=q.z+dz;if(passable(x,z)&&!unitAt(x,z)&&!cells.some(function(c){return c[0]===x&&c[1]===z}))cells.push([x,z])}
    if(!cells.length)return;tot+=cells.length;num(q,P.ic+' '+P.nm+'!','crit');try{CH.sfx(P.sfx)}catch(_){CH.sfx('roar')}B.shake=.35;focus(q);
    cells.forEach(function(c,i){var k=P.ks[Math.floor(Math.random()*P.ks.length)],d=MON[k],S=d.bs||1,g=CH.mon3d(T,k,true);g.scale.setScalar(S);g.traverse(function(o){if(o.isMesh&&o.material!==m3mats(T).ol)o.castShadow=true});sc.add(g);
-    var u={k:k,d:d,nm:d.nm,lv:d.lv,x:c[0],z:c[1],f:[0,1],hp:d.hp,max:d.hp,atk:d.atk,def:d.def,mv:d.mv,stun:0,g:g,S:S,sh:blob(),id:B.units.length,an:{},eva:d.eva||0,luk:d.luk||0,sg:0,sgr:d.sgr||0,cdm:{},boss:false,agro:1,spawn:1,spawnOf:q};u.sh.scale.setScalar(S*1.1);
+    var u={k:k,d:d,nm:d.nm,lv:d.lv,x:c[0],z:c[1],f:[0,1],hp:d.hp,max:d.hp,atk:d.atk,def:d.def,mv:d.mv,stun:0,g:g,S:S,sh:blob(),id:B.units.length,an:{},eva:d.eva||0,luk:d.luk||0,sg:0,sgr:d.sgr||0,cdm:{},boss:false,agro:1,spawn:1,spawnOf:q};/* 11-30 선생님: 여왕거미가 낳은 새끼거미도 방어 +2 */if(q&&q.k==='qs15')u.def+=2;u.sh.scale.setScalar(S*1.1);
     var dx2=H.x-u.x,dz2=H.z-u.z;u.f=Math.abs(dx2)>Math.abs(dz2)?[Math.sign(dx2),0]:[0,Math.sign(dz2)||1];u.wx=wx(u.x);u.wz=wz(u.z);u.wy=top(u.x,u.z);
     var e=document.createElement('div');e.className='bub';e.innerHTML='<span class="blv">Lv.'+dLv(u)+'</span><i><b></b></i><i class="msgb"><b></b></i><s class="bst"></s><em></em>';hpL.appendChild(e);u.el=e;
     B.units.push(u);setSprite(u);g.userData.yaw=g.userData.want;u.iy=3;g.visible=false;place(u);upBar(u);
