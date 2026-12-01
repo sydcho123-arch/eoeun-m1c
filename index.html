@@ -11276,7 +11276,7 @@ CH.lootPick=function(rest,cb){var fs=CH.freeSlots(),sel=[],box=document.createEl
 
 /* ===== #4 마을 의뢰 게시판 새 규칙 (2026-11-20 선생님)
    · 하루에 의뢰 4개 · 수락 → 진행 → 촌장님께 보고(완료) · 안 받기 → 그 칸은 빈칸 · 다음 날 새 의뢰 4개
-   · 주민등록증 만든 날 = 1일차 · 2/4/6/8/10일차에는 4개 중 1개가 강화의 약병 의뢰 (15/20/30/50/15%) · 10일차 뒤로는 없음
+   · 주민등록증 만든 날 = 1일차 · 2/4/6/8/10일차에는 4개 중 1개가 강화의 약병 의뢰 (15/20/30/50/15%) · 12-01: 놓친 것은 다음 날로 넘어옴(하루 1개, 총 5개까지)
    · 받은 의뢰는 모험 수첩 맨 아래 「마을 의뢰」에 진행 중 / 완료로 표시
    · 주민등록증 → 마을 의뢰 6개 완료 → 집 짓기 허가서
    · (숨김) 마을 의뢰 12개 완료 → 촌장님이 마을 사람들 선물로 프로틴 1병 ===== */
@@ -11292,9 +11292,15 @@ function vqGivePool(){var q=QS(),seen=q.dex||{},o={};Object.keys(seen).forEach(f
 function vqMake(d){var r=vqRnd(d*7919+13),kp=vqKillPool(),gp=vqGivePool(),L=[],used={};
  for(var i=0;i<4;i++){var tries=0,e=null;while(tries++<20){if(r()<.55){var j=kp[Math.floor(r()*kp.length)];if(used['k'+j[0]])continue;used['k'+j[0]]=1;e={t:'k',k:j[0],n:j[1]+(r()<.4?1:0),who:VQK[Math.floor(r()*VQK.length)]}}else{var id=gp[Math.floor(r()*gp.length)];if(used['g'+id])continue;used['g'+id]=1;var tr=CH.ITEMDB[id].tier||1;e={t:'g',id:id,n:Math.max(2,6-tr)+Math.floor(r()*2),who:VQG[Math.floor(r()*VQG.length)]}}break}
   if(!e)e={t:'k',k:kp[0][0],n:3,who:VQK[0]};e.u=d+'-'+i;e.st=0;L.push(e)}
- var rel=vqRel(),pc=VQPOT[rel];if(pc){L[0].pot='enh'+pc;L[0].who='주술사 할머니'}
- return{d:d,rel:rel,l:L}}
-function vqToday(){var q=vqS(),d=dayN();if(!q.vq||q.vq.d!==d){q.vq=vqMake(d);X.sv()}return q.vq}
+ vqPotInj(L);
+ return{d:d,rel:vqRel(),l:L,v2:1}}
+/* 12-01 선생님: 못 받은 강화의 물약 의뢰는 다음 날로 넘어옴 — 하루에 1개만, 순서대로(15→20→30→50→15), 5개 다 받으면 끝 */
+var VQPL=[[2,15],[4,20],[6,30],[8,50],[10,15]];
+function vqPS(){var q=vqS();if(!q.vqPS){var ps={},c={};(q.vqLog||[]).forEach(function(l){if(l.ps)ps[l.ps]=1;else if(l.pot)c[l.pot]=(c[l.pot]||0)+1});VQPL.forEach(function(x){var k='enh'+x[1];if(!ps[x[0]]&&c[k]>0){ps[x[0]]=1;c[k]--}});q.vqPS=ps;X.sv()}return q.vqPS}
+function vqSlot(e,skip){if(!e||!e.pot)return 0;if(e.ps)return e.ps;var ps=vqPS(),r=0;VQPL.some(function(x){if('enh'+x[1]===e.pot&&!ps[x[0]]&&!(skip&&skip[x[0]])){r=x[0];return true}});return r}
+function vqPotNext(){var q=vqS(),ps=vqPS(),rel=vqRel(),busy={},r=null;q.vqA.forEach(function(a){var sl=vqSlot(a,busy);if(sl)busy[sl]=1});VQPL.some(function(x){if(x[0]<=rel&&!ps[x[0]]&&!busy[x[0]]){r=x;return true}});return r}
+function vqPotInj(L){if(!L||!L[0])return;var e=L[0];if(e.st)return;delete e.pot;delete e.ps;var x=vqPotNext();if(x){e.pot='enh'+x[1];e.ps=x[0];e.who='주술사 할머니'}}
+function vqToday(){var q=vqS(),d=dayN();if(!q.vq||q.vq.d!==d){q.vq=vqMake(d);X.sv()}else if(!q.vq.v2){q.vq.l.forEach(function(e,i){if(i&&e.pot&&!e.st){delete e.pot}});if(!q.vq.l.some(function(e){return e.pot&&e.st>0}))vqPotInj(q.vq.l);q.vq.v2=1;X.sv()}return q.vq}
 function vqTitle(e){if(e.t==='k'){var m=MON[e.k]||{};return(m.nm||'몬스터')+' '+e.n+'마리 물리치기'}var d=CH.ITEMDB[e.id]||{};return(d.nm||'재료')+' '+e.n+'개 가져다주기'}
 function vqProg(e){var q=QS();if(e.t==='k')return Math.max(0,Math.min(e.n,((q.dex||{})[e.k]||0)-(e.s||0)));return Math.min(e.n,CH.itemCount(e.id))}
 function vqOk(e){return vqProg(e)>=e.n}
@@ -11326,7 +11332,7 @@ function vqReport(back){var q=vqS(),done=vqDone();if(!done.length){back&&back();
  if(pot)pages.push({n:'촌장님',t:'그리고 이건 주술사 할머니가 맡겨 둔 걸세. <b>'+(CH.ITEMDB[pot.pot]||{}).nm+'</b>… 장비를 강화할 때 쓰면 정령이 더 잘 도와준다더군.'});
  pages.push({n:'촌장님',t:'자, 약속한 보상일세. 받아 두게.'});
  dlg(pages,null,function(){var gave=vqDone();if(!gave.length)return;
-  if(!sGive(rw,function(){gave.forEach(function(e){if(e.t==='g')CH.takeItem(e.id,e.n)});var before=q.vqN;gave.forEach(function(e){var i=q.vqA.indexOf(e);if(i>=0)q.vqA.splice(i,1);q.vqLog.unshift({u:e.u,tt:vqTitle(e),d:dayN(),pot:e.pot||''});q.vqN++});if(q.vqLog.length>30)q.vqLog.length=30;X.sv();CH.sfx('quest');
+  if(!sGive(rw,function(){gave.forEach(function(e){if(e.t==='g')CH.takeItem(e.id,e.n)});var before=q.vqN;gave.forEach(function(e){var sl=vqSlot(e);if(sl)vqPS()[sl]=1;var i=q.vqA.indexOf(e);if(i>=0)q.vqA.splice(i,1);q.vqLog.unshift({u:e.u,tt:vqTitle(e),d:dayN(),pot:e.pot||'',ps:sl||0});q.vqN++});if(q.vqLog.length>30)q.vqLog.length=30;X.sv();CH.sfx('quest');
    var after=[];if(before<VQNEED&&q.vqN>=VQNEED&&!q.permit&&!q.home)after.push({n:'촌장님',t:'이제 자네도 어엿한 우리 마을 사람이야. 마을 일을 <b>'+VQNEED+'가지</b>나 도와줬으니 말일세. <b>집 짓기 허가서</b>를 받을 자격이 충분하네. 원하면 언제든 말하게!'});
    if(!q.vqGift&&q.vqN>=VQGIFT)after.push({n:'촌장님',t:'아, 잠깐! 가지 말게. 자네가 마을 의뢰를 <b>'+VQGIFT+'개</b>나 해 주었다는 소문이 쫙 퍼졌네.'},{n:'촌장님',t:'마을 사람들이 감사의 표시로 돈을 조금씩 모아 선물을 마련했다네. 자, <b>🥤 프로틴</b> 한 병! 우리 모두의 마음일세.'});
    if(after.length)setTimeout(function(){dlg(after,null,function(){if(!q.vqGift&&q.vqN>=VQGIFT){if(CH.canAdd('protein',1)){CH.addItem('protein',1);q.vqGift=Date.now();X.sv();CH.sfx('chest');try{CH.gainFx({small:true,head:'🎁 마을 사람들의 선물',icon:CH.itemIcon('protein','🥤',72),title:'프로틴',sub:'마을 의뢰 '+VQGIFT+'개를 해냈어요'})}catch(e){}}else X.toast('📦 창고가 가득해서 선물을 못 받았어요. 비우고 촌장님께 다시 가 보세요')}})},400)}))return})}
