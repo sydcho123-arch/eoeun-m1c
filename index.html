@@ -4343,8 +4343,8 @@ function bigWin(o){var old=document.getElementById('chKeyWin');if(old)old.remove
 function keyWin(){bigWin({icon:KEYSVG.replace('width="44" height="44"','width="132" height="132"').replace('id="chkg"','id="chkg2"').replace('url(#chkg)','url(#chkg2)'),title:'열쇠를 획득하였습니다!',sub:'Lv.10 해금 열쇠를 찾았어요 🎂<br>레벨 창에서 <b>⭐ 100개</b>와 함께 자물쇠를 열어보세요'})}
 var CROWN='<svg viewBox="0 0 80 64" width="140" height="112"><defs><linearGradient id="chcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2a8"/><stop offset=".55" stop-color="#ffcf3a"/><stop offset="1" stop-color="#c98a10"/></linearGradient></defs><path d="M8 52 L4 18 L22 32 L40 8 L58 32 L76 18 L72 52 Z" fill="url(#chcg)" stroke="#8a5a0a" stroke-width="3" stroke-linejoin="round"/><rect x="8" y="52" width="64" height="8" rx="3" fill="url(#chcg)" stroke="#8a5a0a" stroke-width="3"/><circle cx="40" cy="42" r="5" fill="#ff4d6d" stroke="#8a5a0a" stroke-width="2"/><circle cx="22" cy="44" r="3.5" fill="#4ecdc4" stroke="#8a5a0a" stroke-width="2"/><circle cx="58" cy="44" r="3.5" fill="#54a0ff" stroke="#8a5a0a" stroke-width="2"/><circle cx="4" cy="18" r="3.5" fill="#fff" stroke="#8a5a0a" stroke-width="2"/><circle cx="40" cy="8" r="3.5" fill="#fff" stroke="#8a5a0a" stroke-width="2"/><circle cx="76" cy="18" r="3.5" fill="#fff" stroke="#8a5a0a" stroke-width="2"/></svg>';
 LVH.unbWin=function(title,i0,zt){var l=L(),up=i0&&l.lv>i0.lv,locked=l.g>=100&&lockedNext(l);
- var lines=['⭐ 별 '+(zt?500:100)+'개를 얻었습니다!'];
- if(up)lines.push('🎉 레벨이 올랐습니다!  <b>Lv.'+l.lv+'</b>');else if(locked)lines.push('🔒 게이지가 가득 찼어요! 자물쇠를 열어 보세요');else lines.push('📈 레벨 게이지 +50%');
+ var lines=['⭐ 별 '+(zt==='zg'?250:zt?500:100)+'개를 얻었습니다!'];
+ if(up)lines.push('🎉 레벨이 올랐습니다!  <b>Lv.'+l.lv+'</b>');else if(locked)lines.push('🔒 게이지가 가득 찼어요! 자물쇠를 열어 보세요');else lines.push('📈 레벨 게이지 +'+(zt==='zg'?45:zt?60:30)+'%');
  bigWin({icon:CROWN,title:'UNBELIEVABLE!',lines:lines,sub:(title?esc(title)+'<br>':'')+'PERFECT를 5번 달성했어요 👑'})};
 var hunting=false;
 window.__chHunt=function(cell){if(hunting||!window.__chHuntOn())return;hunting=true;var l=L();
