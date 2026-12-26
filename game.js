@@ -932,10 +932,10 @@ window.addEventListener('pagehide',sv);
 
 /* 퀴즈 */
 var PQ=[0,10,15,20],LV={again:0,good:1,better:2,perfect:3,unb:3};
-window.__chQuiz=function(id,g,title){try{if(g==='perfect'||g==='unb'){ST.pf=(ST.pf||0)+1;sv()}if(g==='unb'){if(ST.ub==null){ST.ub=Object.keys(ST.u||{}).length;sv()}/* 11-30 선생님: UNBELIEVABLE 스킬 포인트는 세트마다 처음 한 번만 (이미 받은 포인트는 그대로) */if(!(ST.u||{})[id]){ST.ub=ST.ub+1;sv();if(/^zt-/.test(id||'')){ST.skb=(ST.skb||0)+1;sv()}/* 11-28 선생님: 종합테스트 UNBELIEVABLE은 스킬 포인트 +2 (1개 더) */try{var zt2=/^zt-/.test(id||'');window.CH&&CH.sfx&&setTimeout(function(){try{window.__CHX.toast('🌳 UNBELIEVABLE! 스킬 포인트 +'+(zt2?2:1),true)}catch(e){}},2600)}catch(e){}}}var cur=ST.q[id]||0,nw=LV[g]||0,ZT=/^zt-/.test(id||''),PQZ=[0,30,50,70];/* 11-26 17:22 선생님: 📝 종합테스트(zt-) 보상 — 크라운 GOOD 30·BETTER 50·PERFECT 70 · UNBELIEVABLE 크라운 200·게이지 50% · 행동력 PERFECT +2·UNBELIEVABLE +6 */
- if(nw>cur){var add=(ZT?PQZ:PQ)[nw]-(ZT?PQZ:PQ)[cur];ST.q[id]=nw;sv();window.__evNo=ZT;gain(add,'퀴즈 '+({1:'GOOD',2:'BETTER',3:'PERFECT'}[nw])+(title?' · '+title:''));try{LVH.quiz&&LVH.quiz(cur,nw,ZT)}catch(e){}}
+window.__chQuiz=function(id,g,title){try{if(g==='perfect'||g==='unb'){ST.pf=(ST.pf||0)+1;sv()}if(g==='unb'){if(ST.ub==null){ST.ub=Object.keys(ST.u||{}).length;sv()}/* 11-30 선생님: UNBELIEVABLE 스킬 포인트는 세트마다 처음 한 번만 (이미 받은 포인트는 그대로) */if(!(ST.u||{})[id]){ST.ub=ST.ub+1;sv();if(/^zt-/.test(id||'')){ST.skb=(ST.skb||0)+1;sv()}/* 11-28 선생님: 종합테스트 UNBELIEVABLE은 스킬 포인트 +2 (1개 더) */try{var zt2=/^zt-/.test(id||'');window.CH&&CH.sfx&&setTimeout(function(){try{window.__CHX.toast('🌳 UNBELIEVABLE! 스킬 포인트 +'+(zt2?2:1),true)}catch(e){}},2600)}catch(e){}}}var cur=ST.q[id]||0,nw=LV[g]||0,ZT=/^zt-/.test(id||''),PQZ=[0,30,50,70],ZG=/^zg-/.test(id||''),PQG=[0,20,30,45];/* 12-26 문법별 종합테스트(zg-) 보상 — 중1A 와 같음 *//* 11-26 17:22 선생님: 📝 종합테스트(zt-) 보상 — 크라운 GOOD 30·BETTER 50·PERFECT 70 · UNBELIEVABLE 크라운 200·게이지 50% · 행동력 PERFECT +2·UNBELIEVABLE +6 */
+ if(nw>cur){var PT=ZT?PQZ:ZG?PQG:PQ,add=PT[nw]-PT[cur];ST.q[id]=nw;sv();window.__evNo=ZT;gain(add,'퀴즈 '+({1:'GOOD',2:'BETTER',3:'PERFECT'}[nw])+(title?' · '+title:''));try{LVH.quiz&&LVH.quiz(cur,nw,ZT,ZG)}catch(e){}}
  if(cur===3&&nw===3){var pc=ST.pc||(ST.pc={});if((pc[id]||1)<2){pc[id]=2;sv();try{LVH.add&&LVH.add(5,'퀴즈 PERFECT 2번째')}catch(e){}}}
- if(g==='unb'&&!ST.u[id]){ST.u[id]=1;sv();setTimeout(function(){var i0=null;try{i0=LVH.info&&LVH.info()}catch(e){}window.__evNo=ZT;gain(ZT?(window.__evOn&&window.__evOn()?700:500):100,'👑 UNBELIEVABLE 달성!'+(title?' · '+title:''),true);try{window.__ztU=ZT;if(ZT)LVH.add(50,'UNBELIEVABLE');else if(/^zg-/.test(id||''))LVH.add(35,'UNBELIEVABLE');/* 12-26 선생님: 문법별 35% *//* 11-28: 종합테스트 크라운 500 · 게이지 50%(12-26 확인) · 행동력 +10 · 스킬 포인트 +2 */else LVH.add&&LVH.add(false?20:30,'UNBELIEVABLE')}catch(e){}window.__ztU=0;try{LVH.unbWin&&LVH.unbWin(title,i0,ZT?1:/^zg-/.test(id||'')?'zg':0)}catch(e){}},nw>cur?1200:0)}
+ if(g==='unb'&&!ST.u[id]){ST.u[id]=1;sv();setTimeout(function(){var i0=null;try{i0=LVH.info&&LVH.info()}catch(e){}window.__evNo=ZT;gain(ZT?(window.__evOn&&window.__evOn()?700:500):ZG?170:100,'👑 UNBELIEVABLE 달성!'+(title?' · '+title:''),true);try{window.__ztU=ZT?1:ZG?'zg':0;if(ZT)LVH.add(50,'UNBELIEVABLE');else if(ZG)LVH.add(35,'UNBELIEVABLE');/* 12-26 선생님: 문법별 35% *//* 11-28: 종합테스트 크라운 500 · 게이지 50%(12-26 확인) · 행동력 +10 · 스킬 포인트 +2 */else LVH.add&&LVH.add(false?20:30,'UNBELIEVABLE')}catch(e){}window.__ztU=0;try{LVH.unbWin&&LVH.unbWin(title,i0,ZT?1:ZG?'zg':0)}catch(e){}},nw>cur?1200:0)}
  try{LVH.check&&LVH.check()}catch(e){}}catch(e){}};
 
 /* ---------- 시작 ---------- */
@@ -972,7 +972,7 @@ var PCT=[0,5,8,10];
 /* ---------- 누적 ---------- */
 LVH.time=function(dt,nb){var l=L();l.tot.app+=dt;if(nb)l.tot.nb+=dt};
 LVH.shorts=function(){L().tot.sv++;check()};
-LVH.quiz=function(cur,nw){LVH.add(PCT[nw]-PCT[cur],'퀴즈 '+['','GOOD','BETTER','PERFECT'][nw])};
+LVH.quiz=function(cur,nw,zg){var P=zg?[0,5,8,10]:PCT;LVH.add(P[nw]-P[cur],'퀴즈 '+['','GOOD','BETTER','PERFECT'][nw])};
 
 /* ---------- 게이지 ---------- */
 function lockedNext(l){var n=l.lv+1;return n%10===0&&n<=90&&!l.un[n]}
@@ -1144,7 +1144,7 @@ function bigWin(o){var old=document.getElementById('chKeyWin');if(old)old.remove
 function keyWin(){bigWin({icon:KEYSVG.replace('width="44" height="44"','width="132" height="132"').replace('id="chkg"','id="chkg2"').replace('url(#chkg)','url(#chkg2)'),title:'열쇠를 획득하였습니다!',sub:'Lv.10 해금 열쇠를 찾았어요 🎂<br>레벨 창에서 <b>⭐ 100개</b>와 함께 자물쇠를 열어보세요'})}
 var CROWN='<svg viewBox="0 0 80 64" width="140" height="112"><defs><linearGradient id="chcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2a8"/><stop offset=".55" stop-color="#ffcf3a"/><stop offset="1" stop-color="#c98a10"/></linearGradient></defs><path d="M8 52 L4 18 L22 32 L40 8 L58 32 L76 18 L72 52 Z" fill="url(#chcg)" stroke="#8a5a0a" stroke-width="3" stroke-linejoin="round"/><rect x="8" y="52" width="64" height="8" rx="3" fill="url(#chcg)" stroke="#8a5a0a" stroke-width="3"/><circle cx="40" cy="42" r="5" fill="#ff4d6d" stroke="#8a5a0a" stroke-width="2"/><circle cx="22" cy="44" r="3.5" fill="#4ecdc4" stroke="#8a5a0a" stroke-width="2"/><circle cx="58" cy="44" r="3.5" fill="#54a0ff" stroke="#8a5a0a" stroke-width="2"/><circle cx="4" cy="18" r="3.5" fill="#fff" stroke="#8a5a0a" stroke-width="2"/><circle cx="40" cy="8" r="3.5" fill="#fff" stroke="#8a5a0a" stroke-width="2"/><circle cx="76" cy="18" r="3.5" fill="#fff" stroke="#8a5a0a" stroke-width="2"/></svg>';
 LVH.unbWin=function(title,i0,zt){var l=L(),up=i0&&l.lv>i0.lv,locked=l.g>=100&&lockedNext(l);
- var lines=['⭐ 별 '+(window.__evOn&&window.__evOn()?(zt==='zg'?340:zt?700:200):(zt==='zg'?100:zt?500:100))+'개를 얻었습니다!'];
+ var lines=['⭐ 별 '+(window.__evOn&&window.__evOn()?(zt==='zg'?340:zt?700:200):(zt==='zg'?170:zt?500:100))+'개를 얻었습니다!'];
  if(up)lines.push('🎉 레벨이 올랐습니다!  <b>Lv.'+l.lv+'</b>');else if(locked)lines.push('🔒 게이지가 가득 찼어요! 자물쇠를 열어 보세요');else lines.push('📈 레벨 게이지 +'+(zt==='zg'?35:zt?50:30)+'%');
  bigWin({icon:CROWN,title:'UNBELIEVABLE!',lines:lines,sub:(title?esc(title)+'<br>':'')+'PERFECT를 5번 달성했어요 👑'})};
 var hunting=false;
@@ -11506,9 +11506,9 @@ function apNo(k,boss){CH.sfx('close');try{dlg([{n:'⚡ 행동력 부족',t:(boss
   if(why==='출석')apGain(2,'출석');
   else if(why==='앱 이용'||why==='필기장 보기'){if(a.tm<3){a.tm++;apGain(1,why==='앱 이용'?'앱 15분':'필기장 15분')}}
   else if(why==='숏츠'){a.sc++;if(a.sc%2===0&&a.sh<4){a.sh++;apGain(1,'쇼츠 2편')}else X.sv()}
-  else if(why==='UNBELIEVABLE')apGain(window.__ztU?10:5,'UNBELIEVABLE 👑');
+  else if(why==='UNBELIEVABLE')apGain(window.__ztU==='zg'?6:window.__ztU?10:5,'UNBELIEVABLE 👑');
  }catch(e){}};
- var _q=LVH.quiz;if(_q)LVH.quiz=function(cur,nw,zt){_q(cur,nw);try{var g=0;for(var z=(cur|0)+1;z<=(nw|0);z++)g+=(z===1?3:(z===3&&zt)?2:1);if(g>0)apGain(g,'퀴즈 '+['','GOOD','BETTER','PERFECT'][nw])}catch(e){}}})();
+ var _q=LVH.quiz;if(_q)LVH.quiz=function(cur,nw,zt,zg){_q(cur,nw,zg);try{var g=0;for(var z=(cur|0)+1;z<=(nw|0);z++)g+=(z===1?3:(z===3&&zt)?2:1);if(g>0)apGain(g,'퀴즈 '+['','GOOD','BETTER','PERFECT'][nw])}catch(e){}}})();
 /* 전투에 쓰기 */
 var _encAP=encounter;encounter=function(m){if(BT)return;if(apN()<1){try{FGRACE=performance.now()+5000}catch(e){}apKickStart();return}return _encAP(m)};
 var _startAP=startBattle;startBattle=function(opt){var k=opt&&opt.boss?APBOSS:1;if(!apUse(k)){BT=null;apNo(k,!!(opt&&opt.boss));try{FGRACE=performance.now()+5000}catch(e){}return}
