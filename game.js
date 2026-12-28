@@ -983,7 +983,7 @@ function settle(l,why){var ups=0;
  if(lockedNext(l)&&l.g>GCAP){var lost=l.g>GCAP+.001,first=!l.capN;l.g=GCAP;if(lost){var tn=Date.now();if(first||!l.capT||tn-l.capT>20000){l.capT=tn;l.capN=1;setTimeout(function(){capWin(l)},300)}}}
  while(l.g>=100){if(l.lv>=99){l.g=0;break}if(lockedNext(l)){break}l.g-=100;l.lv++;ups++}
  if(l.lv>=10&&!l.b10&&l.lv-ups<10)l.b10={app:l.tot.app,nb:l.tot.nb,sv:l.tot.sv};
- if(ups){l.capN=0;var n=0;for(var k=l.lv-ups+1;k<=l.lv;k++)n+=(k>=10?150:k>=5?100:20);setTimeout(function(){X.gain(n,'🎉 레벨 업! Lv.'+l.lv);try{levelFx(l.lv,n,ups)}catch(e){}},400)}
+ if(ups){l.capN=0;var n=0;for(var k=l.lv-ups+1;k<=l.lv;k++)n+=(k>=30&&k<40?250:k>=20&&k<30?200:k>=10?150:k>=5?100:20)/* 12-28 21:52 선생님: 레벨 20~29는 200 · 30~39는 250 */;setTimeout(function(){X.gain(n,'🎉 레벨 업! Lv.'+l.lv);try{levelFx(l.lv,n,ups)}catch(e){}},400)}
  else if(l.g>=100&&lockedNext(l)&&l.g<GCAP)setTimeout(function(){X.toast('🔒 Lv.'+(l.lv+1)+' 자물쇠! 레벨 창에서 해금 조건을 확인하세요',true)},300);
  check()}
 /* 미리 쌓을 수 있는 만큼 다 찼을 때 안내 (처음 한 번은 큰 창, 그 뒤로는 20초에 한 번 작은 안내) */
@@ -1196,7 +1196,7 @@ function renderLv(){var m=panel('chlv'),l=L(),d=X.day(),h='';
  h+='<div class="chlh"><b>🏅 내 레벨</b><button type="button" class="chpx" data-x="chlv">✕</button></div>';
  h+='<div class="chlvbig">Lv.'+l.lv+'<small>/ 99</small></div><div class="chbar big"><i style="width:'+Math.min(100,l.g)+'%"></i><em>'+Math.min(100,Math.floor(l.g))+'%</em></div>';
  if(l.g>=100&&lockedNext(l))h+='<div class="chnote2 warn">🔒 게이지가 가득 찼지만 Lv.'+(l.lv+1)+' 자물쇠가 잠겨 있어요. 아래 조건을 모두 달성하면 열쇠를 받아요.<br>📦 자물쇠가 잠겨 있는 동안 <b>Lv.'+(l.lv+1)+' 게이지를 50%까지만</b> 미리 모을 수 있어요. (지금 미리 모은 양: <b>'+Math.floor(l.g-100)+'% / 50%</b>)'+(l.g>=GCAP?'<br>⛔ <b>더 이상은 쌓이지 않아요.</b> 자물쇠를 열면 다시 쌓여요.':'')+'</div>';
- h+='<div class="chlt">게이지 모으는 방법</div><ul class="chul"><li>📱 <b>앱 이용</b> 15분마다 +2% <small>(하루 최대 6%)</small></li><li>📖 <b>필기장 보기</b> 15분마다 +2% <small>(하루 최대 6%)</small></li><li>📅 <b>출석 도장</b> 1개 +2% <small>(+10⭐)</small></li><li>🎬 <b>숏츠</b> 1개 +1% <small>(하루 최대 5%, 같은 영상은 중복 안 됨)</small></li><li>📝 <b>퀴즈</b> GOOD +5% · BETTER +8% · PERFECT +10% <small>(더 높은 등급이 되면 차이만큼만 · 같은 문제 세트에서 PERFECT는 2번째에 +5%, 그 뒤로는 게이지 없음)</small></li><li>👑 <b>UNBELIEVABLE</b> 달성 +30% <small>(📝 종합테스트는 +50%)</small></li><li>⭐ 레벨 업 1번마다 별 지급! <b>Lv.4까지 20개</b> · <b>Lv.5~9는 100개</b> · <b>Lv.10부터 150개</b></li></ul>';
+ h+='<div class="chlt">게이지 모으는 방법</div><ul class="chul"><li>📱 <b>앱 이용</b> 15분마다 +2% <small>(하루 최대 6%)</small></li><li>📖 <b>필기장 보기</b> 15분마다 +2% <small>(하루 최대 6%)</small></li><li>📅 <b>출석 도장</b> 1개 +2% <small>(+10⭐)</small></li><li>🎬 <b>숏츠</b> 1개 +1% <small>(하루 최대 5%, 같은 영상은 중복 안 됨)</small></li><li>📝 <b>퀴즈</b> GOOD +5% · BETTER +8% · PERFECT +10% <small>(더 높은 등급이 되면 차이만큼만 · 같은 문제 세트에서 PERFECT는 2번째에 +5%, 그 뒤로는 게이지 없음)</small></li><li>👑 <b>UNBELIEVABLE</b> 달성 +30% <small>(📝 종합테스트는 +50%)</small></li><li>⭐ 레벨 업 1번마다 별 지급! <b>Lv.4까지 20개</b> · <b>Lv.5~9는 100개</b> · <b>'+(L().lv<20?'Lv.10부터 150개':'Lv.10~19는 150개</b> · <b>Lv.'+20+'~29는 200개'+(L().lv<30?'':'</b> · <b>Lv.30~39는 250개'))+'</b></li></ul>';
  h+='<div class="chlt">자물쇠 (10레벨마다)</div><div class="chlocks">';
  for(var n=10;n<=90;n+=10){var un=l.un[n],key=l.keys[n],cur=l.lv===n-1,cls=un?'open':key?'key':'lock';h+='<button type="button" class="chlk '+cls+'" data-n="'+n+'"><span>'+(n===10&&!un&&l.lv>=9&&CH.lock3?CH.lock3(30):(un?'🔓':key?'🔑':'🔒'))+'</span><b>Lv.'+n+'</b><small>'+(un?'해금 완료':key?(cur&&l.g>=100?'🔑+⭐100으로 열기!':'열쇠 보유'):cur?'조건 공개됨':'Lv.'+(n-1)+' 달성 시 공개')+'</small></button>'}
  h+='</div>';
