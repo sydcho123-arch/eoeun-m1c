@@ -6257,7 +6257,7 @@ skillTree=function(){var m=$('vgsk');if(!m){m=document.createElement('div');m.id
   if(unbT&&unbT<T1){if(unbT<T0){gC+=400;gAP+=5;gG+=30;gSP+=1}else{gC+=300;gAP+=4;gG+=10;gSP+=1}}});
  st.gift1128z=Date.now();st.gift1128zv=[gC,gAP,gG,gSP];if(!(gC||gAP||gG||gSP)){X.sv();return}
  if(gSP)st.skb=(st.skb||0)+gSP;try{var a=APS();a.n=Math.min(APHOLD,a.n+gAP);apChip()}catch(_){}X.sv();
- setTimeout(function(){try{if(gC)X.gain(gC,'🎁 종합테스트 보상 올림 (선생님 선물)');if(gG)try{window.__chLv&&window.__chLv.add&&window.__chLv.add(gG,'선생님 선물')}catch(_){}X.toast('🎁 선생님의 선물! 종합테스트 보상이 올라서 차이만큼 더 드려요 · 크라운 '+gC+(gSP?' · 스킬 포인트 +'+gSP:'')+(gAP?' · 행동력 +'+gAP:'')+(gG?' · 레벨 게이지 +'+gG+'%':''),true);try{CH.sfx('quest')}catch(_){}}catch(e){}},4000)}catch(e){}},3000)})();
+ setTimeout(function(){try{if(gC)X.gain(gC,'🎁 종합테스트 보상 올림 (선생님 선물)');if(gG)try{window.__chLv&&window.__chLv.add&&window.__chLv.add(gG,'선생님 선물')}catch(_){}X.toast('🎁 선생님의 선물! 종합테스트 보상이 올라서 차이만큼 더 드려요 · 크라운 '+gC+(gSP?' · 스킬 포인트 +'+gSP:'')+(gAP&&!(typeof apHush==='function'&&apHush())?' · 행동력 +'+gAP:'')+(gG?' · 레벨 게이지 +'+gG+'%':''),true);try{CH.sfx('quest')}catch(_){}}catch(e){}},4000)}catch(e){}},3000)})();
 /* 「거인의 육체」 최대 체력 % */
 var _stT=CH.stats;CH.stats=function(){var o=_stT();try{var sp=tRaw();if(sp.blk){o.fx=o.fx||{};o.fx.blk=(o.fx.blk||0)+sp.blk}/* 11-26 방패 단련: 막기 확률 */if(sp.hpP){var add=Math.round(o.hp*sp.hpP/100);o.hp+=add;if(o.hp0!=null)o.hp0+=add;if(o.cur!=null)o.cur=Math.min(o.cur,o.hp)}}catch(e){}return o};
 /* 테스트용 훅 (학생 페이지에서는 __vgB가 지워짐) */
@@ -11496,9 +11496,12 @@ var APMAX=30,APBOSS=6;/* 11-26 선생님: 하루에 모을 수 있는 것도 30 
 function APS(){var s=ST();if(!s.ap)s.ap={n:10,d:'',tm:0,sh:0,sc:0};var a=s.ap;var t=blToday();if(a.d!==t){a.d=t;a.tm=0;a.sh=0;a.sc=0;a.g=0}if(a.g==null)a.g=0;if(a.n>APHOLD)a.n=APHOLD;/* 11-26 선생님: 가진 행동력은 최대 30 — 예전에 넘게 쌓인 것도 30으로 */return a}
 function apN(){return APS().n}
 function apChip(){[].forEach.call(document.querySelectorAll('.apchip'),function(c){var n=apN();c.innerHTML='⚡ <b>'+n+'</b>';c.classList.toggle('low',n<1);c.classList.toggle('full',false)})}
+/* 12-28 21:44 선생님: Lv.10 전에는 행동력 안내를 숨김 (쌓이는 것은 그대로) */
+function apHush(){try{return L().lv<10}catch(e){return false}}
+function apT(m){if(!apHush())X.toast(m)}
 var APHOLD=30;/* 2026-11-22 00:16 선생님: 가진 행동력은 최대 30 · 써야 다시 모임 */
-function apGain(k,why){if(!(k>0))return;var a=APS();if(a.n>=APHOLD){try{X.toast('⚡ 행동력이 가득('+APHOLD+')이에요! 써야 다시 모을 수 있어요')}catch(e){}return}var got=Math.max(0,Math.min(k,APMAX-a.g,APHOLD-a.n));a.n+=got;a.g+=got;X.sv();apChip();
- try{if(got>0)X.toast('⚡ 행동력 +'+got+' · '+why+' (지금 '+a.n+' · 오늘 '+a.g+'/'+APMAX+')');else X.toast('⚡ 오늘 모을 수 있는 행동력('+APMAX+')을 다 모았어요! 내일 또 모아요')}catch(e){}}
+function apGain(k,why){if(!(k>0))return;var a=APS();if(a.n>=APHOLD){try{apT('⚡ 행동력이 가득('+APHOLD+')이에요! 써야 다시 모을 수 있어요')}catch(e){}return}var got=Math.max(0,Math.min(k,APMAX-a.g,APHOLD-a.n));a.n+=got;a.g+=got;X.sv();apChip();
+ try{if(got>0)apT('⚡ 행동력 +'+got+' · '+why+' (지금 '+a.n+' · 오늘 '+a.g+'/'+APMAX+')');else apT('⚡ 오늘 모을 수 있는 행동력('+APMAX+')을 다 모았어요! 내일 또 모아요')}catch(e){}}
 function apUse(k){var a=APS();if(a.n<k)return false;a.n-=k;X.sv();apChip();return true}
 function apNo(k,boss){CH.sfx('close');try{dlg([{n:'⚡ 행동력 부족',t:(boss?'보스와 싸우려면 행동력 <b>'+k+'칸</b>이 필요해요.':'행동력이 <b>0칸</b>이라 지금은 싸울 수 없어요.')+'<br>지금 행동력 <b>'+apN()+'/'+APHOLD+'</b><br><br><small>📅 출석 +2 · 📖 필기장·앱 15분 +1 (하루 3번) · 🎬 쇼츠 2편 +1 (하루 4번)<br>✏️ 퀴즈 GOOD +3 → BETTER +1 → PERFECT +1 · 👑 UNBELIEVABLE +5 더<br>📝 종합테스트 GOOD +3 → BETTER +1 → PERFECT +2 · 👑 UNBELIEVABLE +10 더</small><br><br>공부하고 오면 다시 모험할 수 있어요! 마을은 그대로 다닐 수 있어요.'}])}catch(e){X.toast('⚡ 행동력이 부족해요 ('+apN()+'/'+APHOLD+')',true)}}
 /* 공부로 채우기 */
