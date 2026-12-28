@@ -3979,7 +3979,7 @@ function buildBattle(opt){var T=THREE,HORDE=!opt.pool&&!opt.boss&&!window.WAR_ON
  B.units.forEach(function(u){if(u.hero)return;var dx=H.x-u.x,dz=H.z-u.z;u.f=Math.abs(dx)>Math.abs(dz)?[Math.sign(dx),0]:[0,Math.sign(dz)||1];u.wx=wx(u.x);u.wz=wz(u.z);u.wy=top(u.x,u.z)});
  H.wx=wx(H.x);H.wz=wz(H.z);H.wy=top(H.x,H.z);H.f=[0,-1];if(PA){PA.wx=wx(PA.x);PA.wz=wz(PA.z);PA.wy=top(PA.x,PA.z);PA.f=[0,-1]}
  /* 화면 위 체력바 */
- try{var qbl=QS();if((B.units||[]).some(function(u){return u.boss})&&!window.WAR_ON&&!opt.faint){qbl.bLive={t:Date.now(),k:opt.kind||''};X.sv()}}catch(_){}/* 12-08 선생님: 보스전 도중 앱을 끄면 포기와 같이 처리하려고 표시 */
+ try{var qbl=QS();if(!window.WAR_ON&&!opt.faint){if((B.units||[]).some(function(u){return u.boss}))qbl.bLive={t:Date.now(),k:opt.kind||''};else qbl.nLive=Date.now();/* 12-28: 일반 전투에서 쓰러지는 순간 앱을 꺼도 쓰러진 것으로 */X.sv()}}catch(_){}/* 12-08 선생님: 보스전 도중 앱을 끄면 포기와 같이 처리하려고 표시 */
  var hpL=m.querySelector('.bhp'),fxL=m.querySelector('.bfx');
  B.units.forEach(function(u){var e=document.createElement('div');e.className='bub'+(u.hero?' me':'');e.innerHTML=(u.hero?(B.party&&B.party.length>1?'<span class="blv">'+(u.arch?'🏹':'⚔️')+'Lv.'+(u.arch?archLv():L().lv)+'</span>':''):'<span class="blv">Lv.'+dLv(u)+'</span>')+'<i><b></b></i>'+(u.hero?'<i class="sgb"><b></b></i>':(Array.isArray(u.d.sk)?'<i class="msgb"><b></b></i>':'')+'<s class="bst"></s>')+'<em></em>';hpL.appendChild(e);u.el=e});
  function setSprite(u){if(u.hero)return;u.g.userData.want=Math.atan2(u.f[0],u.f[1])}
@@ -4994,7 +4994,7 @@ function buildBattle(opt){var T=THREE,HORDE=!opt.pool&&!opt.boss&&!window.WAR_ON
   function fin(){if(B.fin)return;B.fin=1;var q2=QS();if(!(window.__rvT>window.__dT)){q2.ghost=1;q2.hp=0}q2.last=null;clearDrops();X.sv();cleanup();m.classList.remove('on','dead');m.innerHTML='';
    try{var k=0;for(var i=LY.length-1;i>=0;i--){if(/^vg/.test(LY[i].n)){if(LY[i].h)k++;LY.splice(i,1)}}if(k){LSKIP++;history.go(-k)}}catch(e){}
    hideAll();BT=null;X.upd();setTimeout(function(){X.toast('👻 캐릭터가 유령이 되었어요… 칠판의 유령 캐릭터를 눌러 부활해요 (⭐200)')},400)}}
- function cleanup(){B.stop=true;try{var qcl=QS();if(qcl.bLive){delete qcl.bLive;X.sv()}}catch(_){}try{window.removeEventListener('keydown',kbKey,true);clearInterval(KB.iv)}catch(e){}cancelAnimationFrame(B.raf);window.removeEventListener('resize',resize);try{sc.traverse(function(o){if(o.geometry)o.geometry.dispose();if(o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(function(mm){if(mm.map)mm.map.dispose();mm.dispose()})}})}catch(e){}try{ren.dispose();ren.forceContextLoss()}catch(e){}window.__bmus=null}
+ function cleanup(){B.stop=true;try{var qcl=QS();if(qcl.bLive||qcl.nLive){delete qcl.bLive;delete qcl.nLive;X.sv()}}catch(_){}try{window.removeEventListener('keydown',kbKey,true);clearInterval(KB.iv)}catch(e){}cancelAnimationFrame(B.raf);window.removeEventListener('resize',resize);try{sc.traverse(function(o){if(o.geometry)o.geometry.dispose();if(o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(function(mm){if(mm.map)mm.map.dispose();mm.dispose()})}})}catch(e){}try{ren.dispose();ren.forceContextLoss()}catch(e){}window.__bmus=null}
  function endBattle(res){if(B.fin)return;B.fin=1;window.__postB=1;if(B.party){try{var dn=B.party.filter(function(p){return p.dead||p.hp<=0}).map(function(p){return p.nm});if(dn.length&&B.won)setTimeout(function(){try{X.toast('💫 쓰러졌던 '+dn.join(', ')+'이(가) 체력 1로 다시 일어났어요. 다음 전투 전에 회복하세요!',true)}catch(_){}},1600)}catch(_){}B.party.forEach(function(p){inCtx(p.arch?'arch':'hero',function(){HPS().hp=Math.max(1,p.hp);if(p===H)SG().sg=Math.round(B.g||0);else if(p.st)SG().sg=Math.round(p.st.g||0)})});setH(B.party[0])}CTX='hero';if(res==='flee')wearWeapon();HPS().hp=Math.max(1,H.hp);X.sv();cleanup();m.classList.remove('on');m.innerHTML='';BT=null;FGRACE=performance.now()+4000;
   var cov=document.createElement('div');cov.className='bcover';cov.innerHTML='<b>🌲 숲으로 돌아가는 중…</b>';document.body.appendChild(cov);var t0=Date.now(),iv=setInterval(function(){var f=$('vgf');if((f&&f.classList.contains('on')&&WORLD)||Date.now()-t0>8000){clearInterval(iv);setTimeout(function(){cov.classList.add('out');setTimeout(function(){cov.remove()},450)},350)}},100);
   try{layerClose('vgb')}catch(e){}setTimeout(function(){openForest(B.pos);setTimeout(function(){var f=$('vgf');if(f)say(f,res==='win'?'🏆 승리! 숲 탐험을 계속해요':'🏃 무사히 도망쳤어요','keep')},1200)},60)}
@@ -5280,9 +5280,23 @@ function river(A){var T=A.T,cv=document.createElement('canvas');cv.width=64;cv.h
  for(var i=0;i<28;i++){var z=(Math.random()-.5)*84;if(Math.abs(z)<3)continue;var sd=Math.random()<.5?-1:1;A.rock(RX+sd*(RW/2+.3+Math.random()*.5),z,.3+Math.random()*.25,0x8a8e94)}
  for(var i=0;i<44;i++){var z=(Math.random()-.5)*86;if(Math.abs(z)<3)continue;A.grassTuft(RX+(Math.random()<.5?-1:1)*(RW/2+.6+Math.random()*.6),z)}}
 /* ---- 강에 빠지면 ---- */
+/* ===== 12-28 22:16 선생님 (중1A 학생이 찾은 버그): 물·벼랑에 떨어지는 동안(GAME OVER 창이 뜨기 전) 나가면 안 죽던 것 고침 =====
+   규칙: 쓰러짐은 「연출이 끝난 뒤」가 아니라 「쓰러지는 순간」에 먼저 저장한다 (dieMark). 새로 죽는 장면을 만들 때도 반드시 이렇게.
+   · dieMark: 떨어지는 순간 유령·체력 0 저장 · dieOut: 연출 도중 뒤로가기/나가기로 화면을 닫아도 유령 마무리 · dieLoad: 앱을 껐다 켰을 때 */
+var DPEND=null;
+function dieMark(sp0,why){DPEND={sp:sp0};var q=QS();q.hp=0;q.ghost=1;q.last=null;q.dieW=why;window.__dT=Date.now();X.sv()}
+function dieDone(){DPEND=null;try{delete QS().dieW}catch(e){}}
+function dieOut(){var d=DPEND;if(!d)return;DPEND=null;setTimeout(function(){DROWN=0;FALL=0;FALLSPD=null;CH.spd=d.sp;var q=QS();delete q.dieW;if(!(window.__rvT>window.__dT)){q.ghost=1;q.hp=0}q.last=null;X.sv();try{clearDrops()}catch(e){}
+  try{var k=0;for(var i=LY.length-1;i>=0;i--){if(/^vg/.test(LY[i].n)){if(LY[i].h)k++;LY.splice(i,1)}}if(k){LSKIP++;history.go(-k)}}catch(e){}
+  try{CH.fount&&CH.fount(0)}catch(e){}try{CH.bgm&&CH.bgm('none')}catch(e){}hideAll();X.upd();setTimeout(function(){X.toast('👻 캐릭터가 유령이 되었어요… 칠판의 유령 캐릭터를 눌러 부활해요 (⭐200)')},400)},250)}
+var _swDie=stopWorld;stopWorld=function(){var r=_swDie.apply(this,arguments);if(DPEND)dieOut();return r};
+function dieLoad(){var q=QS();if(BT)return;var w=q.dieW,ch=0;if(w){delete q.dieW;ch=1;if(!q.ghost)w=''}
+ if(q.nLive){delete q.nLive;ch=1;var a=q.arch&&q.arch.joined?q.arch:null;if(!q.ghost&&q.hp!=null&&q.hp<=0&&(!a||(a.hp!=null&&a.hp<=0))){q.ghost=1;q.hp=0;q.last=null;if(a)a.hp=1;w='전투에서 쓰러졌어요'}}
+ if(!ch)return;X.sv();if(!w)return;try{X.upd()}catch(e){}setTimeout(function(){try{X.ask('👻 '+w,'쓰러지는 도중에 앱을 나갔어도 쓰러진 것으로 처리돼요. 캐릭터가 유령이 되었어요… 칠판의 유령 캐릭터를 눌러 부활해요.','확인','닫기',function(){})}catch(e){}},1200)}
+setTimeout(function(){try{dieLoad()}catch(e){}},2500);
 var DROWN=0;
 function riverCheck(){var Wd=WORLD;if(DROWN||!Wd||Wd.map!=='v'||!Wd.P)return;var P=Wd.P;if(P.y>.05)return;if(P.x>RX-RW/2+.25&&P.x<RX+RW/2-.25&&Math.abs(P.z)>2.1){/* 12-18 선생님: 밤에는 강에 빠지지 않고 뒤로 밀려남 (낮에는 그대로) */var nt=0;try{nt=darkF()>.3}catch(e){}if(nt){P.x=P.x<RX?RX-RW/2+.05:RX+RW/2-.05;var tn=Date.now();if(!window.__rvT||tn-window.__rvT>4000){window.__rvT=tn;try{CH.sfx('deny')}catch(e){}think('으앗, 깜깜해서 강물이 잘 안 보여! 물살이 세서 위험해… 다리로 건너자.')}return}drown(Wd)}}
-function drown(Wd){DROWN=1;var A=Wd.API,T=A.T,P=Wd.P,H=Wd.hero,m=$('vgv'),sp0=CH.spd,t0=performance.now();CH.spd=function(){return 0};CH.sfx('splash');
+function drown(Wd){DROWN=1;var A=Wd.API,T=A.T,P=Wd.P,H=Wd.hero,m=$('vgv'),sp0=CH.spd,t0=performance.now();CH.spd=function(){return 0};dieMark(sp0,'강물에 휩쓸려 가고 말았어요');CH.sfx('splash');
  var cry=A.textSprite(T,'살려줘~~~! 😭','rgba(255,255,255,.96)','#c8302a',1);A.sc.add(cry);var gl=null;
  if(m){var a=m.querySelector('.vgact');if(a)a.style.visibility='hidden'}say(m,'<small>'+esc(ST().nm||'나')+'</small><br>으아악! 물살이 너무 세! 살려줘~~~! 😭','keep');setTimeout(function(){CH.sfx('help')},500);setTimeout(function(){CH.sfx('help')},1900);
  var rings=[];function splashRing(x,z){var r=new T.Mesh(new T.RingGeometry(.3,.42,24),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.8,depthWrite:false}));r.rotation.x=-PI/2;r.position.set(x,.06,z);A.sc.add(r);rings.push({r:r,t:performance.now()})}
@@ -5294,7 +5308,7 @@ function drown(Wd){DROWN=1;var A=Wd.API,T=A.T,P=Wd.P,H=Wd.hero,m=$('vgv'),sp0=CH
   else{done=1;if(gl)A.sc.remove(gl);drownOver(sp0)}
   rings.forEach(function(o){var q=(performance.now()-o.t)/900;o.r.scale.setScalar(1+q*3);o.r.material.opacity=.8*(1-q);if(q>=1)A.sc.remove(o.r)});rings=rings.filter(function(o){return(performance.now()-o.t)<900});
   bub.forEach(function(o){o.b.position.y+=o.v*dt;o.b.material.opacity-=dt*.5;if(o.b.material.opacity<=0)A.sc.remove(o.b)});bub=bub.filter(function(o){return o.b.material.opacity>0})})}
-function drownOver(sp0){var m=$('vgv');CH.bgm&&CH.bgm('none');CH.sfx('gameover');var q=QS();q.hp=0;q.ghost=1;q.last=null;window.__dT=Date.now();X.sv();
+function drownOver(sp0){dieDone();var m=$('vgv');CH.bgm&&CH.bgm('none');CH.sfx('gameover');var q=QS();q.hp=0;q.ghost=1;q.last=null;window.__dT=Date.now();X.sv();
  var ov=document.createElement('div');ov.className='bover';ov.style.zIndex=30;ov.innerHTML='<div class="bot">'+'GAME OVER'.split('').map(function(c,i){return'<span style="--i:'+i+'">'+(c===' '?'&nbsp;':c)+'</span>'}).join('')+'</div><div class="bos">강물에 휩쓸려 가고 말았어요… 🌊<br><small>다리 밖으로 뛰어내리면 위험해요!</small></div><button type="button" class="bob">확인</button>';(m||document.body).appendChild(ov);
  var fin=function(){if(!DROWN)return;DROWN=0;CH.spd=sp0;ov.remove();var q2=QS();if(!(window.__rvT>window.__dT)){q2.ghost=1;q2.hp=0}q2.last=null;X.sv();
   try{var k=0;for(var i=LY.length-1;i>=0;i--){if(/^vg/.test(LY[i].n)){if(LY[i].h)k++;LY.splice(i,1)}}if(k){LSKIP++;history.go(-k)}}catch(e){}
@@ -5702,7 +5716,7 @@ function traps(A){var T=A.T,Z=ZONES[FZ],cfg=Z.traps,P=Z.path,r=Math.random,list=
   var t0=performance.now();A.ANIM.push(function(){var k=(performance.now()-t0)/1200;ps.forEach(function(p){if(k>1){if(p.b.parent)A.sc.remove(p.b);return}p.b.position.x+=p.vx*.016;p.b.position.y+=p.vy*.016;p.b.position.z+=p.vz*.016;p.b.material.opacity=.75*(1-k);p.b.scale.setScalar(1+k*1.5)})})}
  A.zoneTraps=list}
 /* ---- 쓰러짐 (숲) ---- */
-function worldDeath(t,sub){if(DROWN)return;DROWN=1;var m=topOn();CH.bgm&&CH.bgm('none');CH.sfx('gameover');var q=QS();q.hp=0;q.ghost=1;q.last=null;window.__dT=Date.now();X.sv();
+function worldDeath(t,sub){if(DROWN)return;dieDone();DROWN=1;var m=topOn();CH.bgm&&CH.bgm('none');CH.sfx('gameover');var q=QS();q.hp=0;q.ghost=1;q.last=null;window.__dT=Date.now();X.sv();
  var ov=document.createElement('div');ov.className='bover';ov.style.zIndex=30;ov.innerHTML='<div class="bot">'+'GAME OVER'.split('').map(function(c,i){return'<span style="--i:'+i+'">'+(c===' '?'&nbsp;':c)+'</span>'}).join('')+'</div><div class="bos">'+t+'<br><small>'+(sub||'')+'</small></div><button type="button" class="bob">확인</button>';(m||document.body).appendChild(ov);
  var fin=function(){if(!DROWN)return;DROWN=0;ov.remove();var q2=QS();if(!(window.__rvT>window.__dT)){q2.ghost=1;q2.hp=0}q2.last=null;X.sv();clearDrops();
   try{var k=0;for(var i=LY.length-1;i>=0;i--){if(/^vg/.test(LY[i].n)){if(LY[i].h)k++;LY.splice(i,1)}}if(k){LSKIP++;history.go(-k)}}catch(e){}
@@ -5753,7 +5767,7 @@ function onSafe(Z,P){return(Z.safe||[]).some(function(s){return s.r?inR(P,s.r):M
 function inPit(Z,P){return Z.pit&&inR(P,Z.pit)}
 var FALL=0;
 function pitCheck(){var W=WORLD;if(FALL||DROWN||!W||W.map!=='f'||!W.P||BT)return;var Z=ZONES[FZ];if(!Z.pit)return;var P=W.P;if(P.y>.05)return;if(inPit(Z,P)&&!onSafe(Z,P))fallDown(W)}
-var FALLSPD=null;function fallDown(W){if(BT)return;FALL=1;var A=W.API,T=A.T,P=W.P,H=W.hero,sp0=FALLSPD=CH.spd,t0=performance.now();CH.spd=function(){return 0};CH.sfx('fall');
+var FALLSPD=null;function fallDown(W){if(BT)return;FALL=1;var A=W.API,T=A.T,P=W.P,H=W.hero,sp0=FALLSPD=CH.spd,t0=performance.now();CH.spd=function(){return 0};dieMark(sp0,'깊은 벼랑 아래로 떨어지고 말았어요');CH.sfx('fall');
  var cry=A.textSprite(T,'으아아아악~~!! 😱','rgba(255,255,255,.96)','#c8302a',1);A.sc.add(cry);var m=$('vgf');if(m)say(m,'<small>'+esc(ST().nm||'나')+'</small><br>으아아악! 발이 미끄러졌어~!','keep');
  A.ANIM.push(function(){var e=(performance.now()-t0)/1000;if(e>2.2){if(FALL===1){FALL=2;A.sc.remove(cry);CH.spd=sp0;FALLSPD=null;FALL=0;worldDeath('깊은 벼랑 아래로 떨어지고 말았어요… 🕳️','점프할 때는 거리와 신발을 잘 확인해요!')}return}
   H.position.set(P.x,-e*e*4,P.z);H.rotation.x=e*3;H.rotation.z=e*2;cry.position.set(P.x,2.4-e*e*2,P.z);var s=Math.max(.05,1-e*.35);H.scale.setScalar(H.scale.x>0?s:s)})}
