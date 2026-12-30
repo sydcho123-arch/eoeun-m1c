@@ -11944,6 +11944,13 @@ var LEAVE_T=0;function markLeave(){LEAVE_T=Date.now();try{FGRACE=Math.max(FGRACE
  var en=encounter;encounter=function(m){if(Date.now()-LEAVE_T<3000)return;return en.apply(this,arguments)}})();
 
 /* 열자마자 칠판 버튼·배경까지 한 번에 그리기 */try{LVH.badge&&LVH.badge($('chStage'));bbRender()}catch(e){}
+/* 12-30 17:33 선생님: 병사 얘기(석상 소문)를 들은 뒤에는 축제 광장으로 다시 못 감 — 무조건 조사가 먼저 · 광장에 있던 채로 앱을 다시 열면 마을에서 이어짐 */
+(function(){function lock(){var q=QS();return !!(q.stRumor&&!q.uIn&&!q.u5done&&!q.ruin)}window.__pzNo=lock;
+ function isPz(z){return !!z&&(z==='pz'||/^pz/.test(z)||!!(ZONES[z]&&ZONES[z].plaza))}
+ function deny(){var q=QS(),n=Date.now();if(document.querySelector('.vgdlg.on')||n-(deny.t||0)<1200)return;deny.t=n;try{CH.sfx('deny')}catch(e){}var an=esc(archName());
+  dlg([{n:an,t:q.danHome?'잠깐, 축제는 나중이다. 낭떠러지 석상 조사가 무조건 먼저야!':'잠깐, 축제는 나중이다. 단비부터 집에 데려다주고, 석상 조사가 무조건 먼저야!'},{n:'',t:q.danHome?'(숲 1-4 동굴 뒤편 낭떠러지로 가자)':'(단비네 집 앞에서 단비를 데려다주자)'}])}
+ var go=CH.fest.go;CH.fest.go=function(){if(lock()){if(WORLD&&WORLD.map==='v'&&document.querySelector('#vgv.on'))deny();else openVillage(false,[8.2,-36.5]);return}return go.apply(this,arguments)};
+ var of=openForest;openForest=function(sp,zone){if(lock()&&isPz(zone||FZ)){if(!(WORLD&&WORLD.map==='v'&&document.querySelector('#vgv.on'))){openVillage(true,[8.2,-36.5]);return}deny();return}return of.apply(this,arguments)}})();
 window.__vgW=function(){return WORLD};window.__vg={village:openVillage,shop:openShop,forest:openForest};
 })();
 
