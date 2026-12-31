@@ -7575,7 +7575,7 @@ function qSteps(){var q=QS(),r=readyInfo(),qq=q.q||0,e=EQ(),HN=['하늘이네','
   if(fd==null)return{ch:C2,nm:'첫돌 큰잔치를 기다리며 · D-'+(CH.feastPre?CH.feastPre():30),desc:'한 달 뒤 왕궁에서 공주님·왕자님 첫돌 큰잔치가 열려요. 하루가 지날 때마다 하루씩 줄어요. 그동안 남은 마을 이야기를 모두 들어 봐요.',items:[it(q.sGuard,'경비병의 속마음','숲 입구 경비병'),it(q.sMen,'아저씨들의 사과','모여 있는 아저씨들'),it(q.sRuby,'루비 누나의 아버지','대장간 루비 누나'),it(q.sClue,'군락의 이상한 흔적','늑대 군락을 다시 살펴봐요'),(q.sHammer||CH.itemCount('oldhammer')>0||hamPend())?it(q.sHammer,'낡은 대장장이 망치',hamPend()&&!CH.itemCount('oldhammer')?'창고가 가득해서 아직 못 챙긴 망치 · 대장간 루비 누나에게 가요':'찾은 망치를 대장간 루비 누나에게'):!q.sDwEnd?it(false,'다이어 울프가 쓰러진 자리 살펴보기','숲 1-4 늑대 군락'):null].filter(Boolean),more:!(q.sHammer||CH.itemCount('oldhammer')>0)};
   if(fd>0)return{ch:C2,nm:'첫돌 큰잔치 D-'+fd,desc:'잔치 날이 다가오고 있어요. 게임 속 하루가 지날 때마다 하루씩 줄어요.',items:[it(false,'잔치 날까지 기다리기 (D-'+fd+')','그동안 물약과 장비를 준비해 둬요')]};
   return{ch:C2,nm:'첫돌 큰잔치 날!',desc:'오늘부터 열흘, 왕궁 큰 광장에서 잔치가 열려요.',items:[it(q.danJoin||!hasArch(),'우리 집 앞에서 아저씨·단비 만나기'),it(false,'왕궁 큰 광장으로 가기','촌장님 댁 뒤 북쪽 돌길 끝 「왕궁 가는 길」 문')]}}
- if(!q.stRumor){var fd2=1;try{fd2=CH.fest.day()||1}catch(e){}return{ch:C2,nm:'첫돌 큰잔치 · '+fd2+'일째',desc:'왕궁 큰 광장에서 잔치를 즐겨요. 🎪 놀이 부스(한 판 ⭐10 · 같은 게임 하루 3판) · 🍢 음식 노점. 자면 다음 날 아침 7시예요.',items:[it(fd2>=2||!!(q.pz&&q.pz.balc),'1일째: 저녁 6시 발코니에서 공주님·왕자님 보기'),it(fd2>=3||!!(q.pz&&q.pz.cr2&&q.pz.lant),'2일째: 회전목마 타기 · 밤 7시 반 분수대 소원 등불')/* 12-08 선생님: 하는 순간 바로 체크 (예전엔 다음 날이 되어야 체크) */,it(false,'3일째 아침')],seq:1}}
+ if(!q.stRumor){var fd2=1;try{fd2=CH.fest.day()||1}catch(e){}return{ch:C2,nm:'첫돌 큰잔치 · '+fd2+'일째',desc:'왕궁 큰 광장에서 잔치를 즐겨요. 🎪 놀이 부스(한 판 ⭐10 · 같은 게임 하루 3판) · 🍢 음식 노점. 자면 다음 날 아침 7시예요.',items:[it(fd2>=2||!!(q.pz&&q.pz.balc),'1일째: 저녁 6시 발코니에서 공주님·왕자님 보기'),it(fd2>=3||!!(q.pz&&q.pz.song),'밤 7시부터: 맥주집에서 떠돌이 악단의 노래 듣기'),it(fd2>=3||!!(q.pz&&q.pz.cr2&&q.pz.lant),'2일째: 회전목마 타기 · 밤 7시 반 분수대 소원 등불')/* 12-08 선생님: 하는 순간 바로 체크 (예전엔 다음 날이 되어야 체크) */,it(false,'3일째 아침')],seq:1}}
  if(!q.uCliff)return{ch:C2,nm:'낭떠러지의 석상',desc:'숲 너머 낭떠러지 틈에서 사람 모양의 석상이 나왔다는 소문을 들었어요. 🎆 단비와 「불꽃놀이 전까지 돌아오기」를 약속했어요.',items:[it(q.danHome||!q.danJoin,'단비를 집에 데려다주기','별빛 마을 단비네 집 앞'),it(q.stV,'남쪽 별빛 마을에 들러 물약 넉넉히 준비하기','상점 · 한번 내려가면 마을로 못 돌아올 수도 있어요'),it(false,'낭떠러지 내려다보기','숲 1-4 늑대 군락 안쪽, 동굴 입구 오른쪽 뒤편')]};
  if(!q.uIn&&!q.u5done)return{ch:C2,nm:'동굴 안쪽의 길',desc:'낭떠러지로는 내려갈 수 없어요. 아저씨는 여왕거미 둥지 안쪽에서 바람이 올라왔다고 했어요.',items:[it(false,'동굴 1-3 여왕거미 둥지 살펴보기','⚠️ 내려가면 마을로 돌아올 수 없어요. 물약을 충분히!')]};
  if(!q.u5done)return{ch:C2,nm:'지하 낭떠러지',desc:'계단이 무너졌어요. 마을로는 돌아갈 수 없고, 나가기 버튼은 칠판으로만 나가요. 앞으로 나아가요.',items:[it(q.boss_gm19,q.boss_gm19?'1-3 도끼창 골렘 장군 쓰러뜨리기':'더 깊은 곳으로 내려가기',q.boss_gm19?'':'지하 낭떠러지 1-1 ~ 1-3'),it(q.boss_gb20,q.boss_gb20?'1-4 고대 골렘 쓰러뜨리기':'가장 깊은 곳(1-4)으로'),it(false,'푸른 수정구','빛의 제단')],seq:1};
@@ -9739,7 +9739,7 @@ setTimeout(function(){
  /* 통금 없음 (경비병은 돌지만 잡지 않음) */
  var _cf=curfew;curfew=function(){if(festOn())return false;return _cf.apply(this,arguments)};
  /* 여관·내 집에서 자면 언제나 다음 날 아침 7시 */
- var _ds=doSleep;doSleep=function(n){if(festOn()&&QS().pzIn&&fday()===1&&!S().balc&&!QS().stRumor&&!window.__tSkip){_ds.free=0;try{CH.sfx('talk')}catch(e){}dlg([danOn()?{n:'단비',t:'아직 자면 안 돼! 오늘 저녁 6시에 폐하랑 왕비님이 아기씨들 안고 발코니에 나오신댔어! 그거 보고 자야 해!'}:{n:NM(),t:'(아직 자면 안 돼. 오늘 저녁 6시에 폐하께서 발코니에 나오신다고 했어. 그건 꼭 봐야지)'}]);return}if(festOn()&&fday()===2&&!S().cr2&&danOn()&&!QS().stRumor&&!window.__tSkip){_ds.free=0;try{CH.sfx('talk')}catch(e){}dlg([{n:'단비',t:'안 돼! 아직 회전목마 안 탔잖아! 어제 약속했지? 하얀 말 타고 자야 돼!'}]);return}if(festOn()&&fday()===2&&!S().lant&&danOn()&&!QS().stRumor&&!window.__tSkip){_ds.free=0;try{CH.sfx('talk')}catch(e){}dlg([{n:'단비',t:'벌써 자면 안 돼! 오늘 밤 7시 반에 왕궁 광장 분수대에서 소원 등불 띄운댔단 말이야! 그거 하고 자자, 응?'}]);return}if(festOn()){try{var h0=hm();if(h0>=420&&h0<1260)setG(Math.floor(gmin()/1440)*1440+1260)}catch(e){}try{fdNext()}catch(e){}}return _ds.call(this,festOn()?true:n)};['free','g','hp'].forEach(function(k){Object.defineProperty(doSleep,k,{get:function(){return _ds[k]},set:function(v){_ds[k]=v}})});
+ var _ds=doSleep;doSleep=function(n){if(festOn()&&QS().pzIn&&fday()===1&&!S().balc&&!QS().stRumor&&!window.__tSkip){_ds.free=0;try{CH.sfx('talk')}catch(e){}dlg([danOn()?{n:'단비',t:'아직 자면 안 돼! 오늘 저녁 6시에 폐하랑 왕비님이 아기씨들 안고 발코니에 나오신댔어! 그거 보고 자야 해!'}:{n:NM(),t:'(아직 자면 안 돼. 오늘 저녁 6시에 폐하께서 발코니에 나오신다고 했어. 그건 꼭 봐야지)'}]);return}if(festOn()&&fday()===2&&!S().cr2&&danOn()&&!QS().stRumor&&!window.__tSkip){_ds.free=0;try{CH.sfx('talk')}catch(e){}dlg([{n:'단비',t:'안 돼! 아직 회전목마 안 탔잖아! 어제 약속했지? 하얀 말 타고 자야 돼!'}]);return}if(festOn()&&fday()===2&&!S().lant&&danOn()&&!QS().stRumor&&!window.__tSkip){_ds.free=0;try{CH.sfx('talk')}catch(e){}dlg([{n:'단비',t:'벌써 자면 안 돼! 오늘 밤 7시 반에 왕궁 광장 분수대에서 소원 등불 띄운댔단 말이야! 그거 하고 자자, 응?'}]);return}if(festOn()&&sgSleep()){_ds.free=0;return}if(festOn()){try{var h0=hm();if(h0>=420&&h0<1260)setG(Math.floor(gmin()/1440)*1440+1260)}catch(e){}try{fdNext()}catch(e){}}return _ds.call(this,festOn()?true:n)};['free','g','hp'].forEach(function(k){Object.defineProperty(doSleep,k,{get:function(){return _ds[k]},set:function(v){_ds[k]=v}})});
  /* 마을 의뢰 없음 */
  var _jp=jobsPanel;jobsPanel=function(){if(festOn()){dlg([{n:'📋 마을 의뢰 게시판',t:'<b>🎉 첫돌 큰잔치 기간에는 의뢰를 받지 않습니다.</b><br>모두 왕궁 큰 광장으로! — 별빛 마을 촌장'}]);return}return _jp.apply(this,arguments)};
  /* 광장에서 뒤로가기: 미니게임이 열려 있으면 그것만 닫기 */
@@ -10238,8 +10238,8 @@ function shopRoom(A,s){var T=A.T,B=function(w,h,d,x,y,z,c,col){return A.box(w,h,
   seat('dad',0,-5.6,0,'잔치 음식점 주인',['어서 와요! 잔치 기간엔 손님이 끊이질 않네요.',(S().pie?'숨겨 둔 마지막 파이, 맛있었죠? 꼬마 손님 얼굴 보니 나도 배가 불러요.':'오늘의 특선은 왕궁식 고기 파이! …아쉽게도 방금 다 나갔어요.'),'배부르게 먹고 다시 놀러 나가요!']);
   [[-3.5,-1],[0,-1],[3.5,-1],[-3.5,2.6],[3.5,2.6]].forEach(function(p,i){table(p[0],p[1],0xa06a3e);var n=seat(['uncle','aunt','grandpa','youth','lady'][i],p[0]+.9,p[1],-Math.PI/2);n.o.userData.sit=true;A.COL.push([p[0],p[1],.9])})}
  if(s.id==='pzb'){B(6,1.2,1,0,.6,-4.4,0x5a3a22,true);B(6.2,.14,1.2,0,1.25,-4.4,0x8a5a34);for(var i=0;i<4;i++){var br=A.add(new T.Mesh(new T.CylinderGeometry(.5,.5,.9,12),A.std(0x8a5a2a)));br.rotation.z=Math.PI/2;br.position.set(-2.4+i*1.6,2.4,-6.1)}
-  seat('uncle',0,-5.5,0,'맥주집 주인',['보리 맥주 한 잔? 아, 아직 어려 보이는데… 보리 우유로 줄게!','잔치 첫날부터 술통이 반이나 비었어. 허허.','밤에는 악단이 와서 노래도 부르지!']);
-  [[-3.2,-.6],[0,1.2],[3.2,-.6],[-3,3.6],[3,3.6]].forEach(function(p,i){table(p[0],p[1],0x6a4426);var mug=A.add(new T.Mesh(new T.CylinderGeometry(.12,.12,.28,10),A.std(0xffd24a)));mug.position.set(p[0],1,p[1]);[-1,1].forEach(function(d){var n=seat(['farmer','uncle','youth','dad','grandpa','aunt'][(i*2+(d>0?1:0))%6],p[0]+d*.95,p[1],d>0?-Math.PI/2:Math.PI/2);n.o.userData.sit=true});A.COL.push([p[0],p[1],1])})}
+  seat('uncle',0,-5.5,0,'맥주집 주인',['보리 맥주 한 잔? 아, 아직 어려 보이는데… 보리 우유로 줄게!','잔치 첫날부터 술통이 반이나 비었어. 허허.','밤 7시부터는 떠돌이 악단이 와서 연주해 준다네!']);
+  [[-3.2,-.6],[0,1.2],[3.2,-.6],[-3,3.6],[3,3.6]].forEach(function(p,i){if(!i&&sgNight())return;/* 밤에는 악단 앞을 비움 */table(p[0],p[1],0x6a4426);var mug=A.add(new T.Mesh(new T.CylinderGeometry(.12,.12,.28,10),A.std(0xffd24a)));mug.position.set(p[0],1,p[1]);[-1,1].forEach(function(d){var n=seat(['farmer','uncle','youth','dad','grandpa','aunt'][(i*2+(d>0?1:0))%6],p[0]+d*.95,p[1],d>0?-Math.PI/2:Math.PI/2);n.o.userData.sit=true});A.COL.push([p[0],p[1],1])})}
  if(s.id==='pzc'){B(4.6,1.1,.9,1.6,.55,-4.6,0xf4ece0,true);B(4.8,.1,1.1,1.6,1.12,-4.6,0x3a8a6a);var cm=B(.8,.9,.6,3.2,1.6,-4.7,0x8a8a92);B(1.6,.7,.7,.2,1.5,-4.6,0xfff4f4);
   for(var i=0;i<5;i++){var ck=A.add(new T.Mesh(new T.CylinderGeometry(.13,.13,.14,10),A.std([0xff8ab0,0xffe08a,0x8a5a34,0xffffff,0xb08aff][i])));ck.position.set(-.4+i*.28,1.32,-4.4)}
   seat('lady',1.6,-5.4,0,'커피숍 언니',['어서 오세요~ 별빛 커피숍이에요! 오늘은 축제 기념 꿀라떼가 인기예요.','잔치 구경하다 다리 아프면 여기서 쉬었다 가요.','창가 자리 구석에 오래된 상자가 하나 있는데… 주인이 없대요. 필요하면 가져가요!']);
@@ -10254,13 +10254,13 @@ function shopRoom(A,s){var T=A.T,B=function(w,h,d,x,y,z,c,col){return A.box(w,h,
  try{danFollow(A)}catch(e){}try{roomScene(A,s)}catch(e){console.error(e)}window.__fmus=null;setTimeout(function(){if(WORLD&&WORLD.API===A&&!window.__storyOn&&!window.__rsP)think(s.id==='pzc'?'커피 향이 가득하다. 창가 구석에 낡은 상자가 하나 보인다.':s.id==='pzi'?'아늑한 여관이다. 침대가 푹신해 보인다.':s.id==='pzb'?'왁자지껄한 맥주집이다. 다들 얼굴이 벌겋다.':'고소한 냄새가 가득하다!',300)},900)}
 function leaveShop(s){try{CH.sfx('door')}catch(e){}window.__pzBack=1;goZone({to:'pz',sp:[s.dx*.96,s.dz*.96],lb:'광장'})}
 /* ---------- 여관에서 자기 (10크라운 · 아침 7시) ---------- */
-function innSleepAsk(){if(window.__storyOn)return;var z9=S();if(fday()===2&&!z9.cr2&&danOn()&&!QS().stRumor){try{CH.sfx('talk')}catch(e){}dlg([{n:'단비',t:'안 돼! 아직 회전목마 안 탔잖아! 어제 약속했지? 하얀 말 타고 자야 돼!'}]);return}if(fday()===1&&!z9.balc&&!QS().stRumor){try{CH.sfx('talk')}catch(e){}dlg([danOn()?{n:'단비',t:hm()<1080?'벌써 자면 안 돼! 저녁 6시에 폐하랑 왕비님이 아기씨들 안고 나오신댔어! 그거 보고 자야 해!':'오빠! 발코니! 지금 폐하 나오실 시간이야! 광장으로 빨리 나가자!'}:{n:NM(),t:'(발코니에 폐하께서 나오시는 걸 보고 자자)'}]);return}if(fday()===2&&!z9.lant&&danOn()&&!QS().stRumor){try{CH.sfx('talk')}catch(e){}dlg([{n:'단비',t:hm()>=1170?'오빠! 분수대에서 소원 등불 띄우는 거 아직 안 했잖아! 그거 하고 자야 돼!':'벌써 자면 안 돼! 오늘 밤 7시 반에 분수대에서 소원 등불 띄운댔단 말이야!'}]);return}X.ask('🛏️ 잔치 여관에서 잘까요?','숙박비 ⭐10 · 자면 다음 날 아침 7시에 일어나요. 체력이 가득 차요.','잘게요','조금 더 놀래요',function(){innSleep(false)})}
+function innSleepAsk(){if(window.__storyOn)return;var z9=S();if(fday()===2&&!z9.cr2&&danOn()&&!QS().stRumor){try{CH.sfx('talk')}catch(e){}dlg([{n:'단비',t:'안 돼! 아직 회전목마 안 탔잖아! 어제 약속했지? 하얀 말 타고 자야 돼!'}]);return}if(fday()===1&&!z9.balc&&!QS().stRumor){try{CH.sfx('talk')}catch(e){}dlg([danOn()?{n:'단비',t:hm()<1080?'벌써 자면 안 돼! 저녁 6시에 폐하랑 왕비님이 아기씨들 안고 나오신댔어! 그거 보고 자야 해!':'오빠! 발코니! 지금 폐하 나오실 시간이야! 광장으로 빨리 나가자!'}:{n:NM(),t:'(발코니에 폐하께서 나오시는 걸 보고 자자)'}]);return}if(fday()===2&&!z9.lant&&danOn()&&!QS().stRumor){try{CH.sfx('talk')}catch(e){}dlg([{n:'단비',t:hm()>=1170?'오빠! 분수대에서 소원 등불 띄우는 거 아직 안 했잖아! 그거 하고 자야 돼!':'벌써 자면 안 돼! 오늘 밤 7시 반에 분수대에서 소원 등불 띄운댔단 말이야!'}]);return}if(sgSleep())return;X.ask('🛏️ 잔치 여관에서 잘까요?','숙박비 ⭐10 · 자면 다음 날 아침 7시에 일어나요. 체력이 가득 차요.','잘게요','조금 더 놀래요',function(){innSleep(false)})}
 function innSleep(forced){var s=ST();if(s.pt>=10){X.spend(10,'🛏️ 잔치 여관 숙박');try{refreshPt()}catch(e){}}else if(!forced){CH.sfx('deny');X.toast('⭐ 크라운이 모자라요 (지금 '+s.pt+')');return}
  doSleep.free=1;try{doSleep(true)}catch(e){console.error(e)}setTimeout(afterWake,4600)}
 function afterWake(){var q=QS();try{if(fday()>=3&&!q.stRumor)rumorInn()}catch(e){console.error(e)}}
 /* ---------- 단비가 졸려요 (1일째 밤 새벽 1시 · 2일째 밤 9시) ---------- */
 function zzCheck(){var q=QS(),W=WORLD;if(!q.pzIn||q.stRumor||!q.danJoin||q.danHome||!W||!W.API||window.__storyOn||BT||document.querySelector('.vgdlg.on'))return;var z=String(W.zone||'');if(!(z.indexOf('pz')===0||W.map==='v')||W.zone==='rv')return;
- if(Date.now()<(window.__zzBlk||0))return;var s=S(),d=fday(),h=hm();if(d===1&&h>=60&&h<420&&!s.zz1&&s.balc){s.zz1=1;X.sv();zzScene(1)}else if(d===2&&h>=1170&&!s.lant&&W.zone==='pz'){var P=W.P;if(!s.lantH){s.lantH=1;X.sv();think('분수대 쪽에 사람들이 종이 등불을 들고 모여든다… 소원 등불이래!')}if((P&&Math.hypot(P.x,P.z)<17)||h>=1245)lanternScene(W.API)}else if(d===2&&h>=1260&&!s.zz2&&s.lant&&s.cr2){s.zz2=1;X.sv();zzScene(2)}}
+ if(Date.now()<(window.__zzBlk||0))return;var s=S(),d=fday(),h=hm();if(sgCheck(d,h))return;if(d===1&&h>=60&&h<420&&!s.zz1&&s.balc){s.zz1=1;X.sv();zzScene(1)}else if(d===2&&h>=1170&&!s.lant&&W.zone==='pz'){var P=W.P;if(!s.lantH){s.lantH=1;X.sv();think('분수대 쪽에 사람들이 종이 등불을 들고 모여든다… 소원 등불이래!')}if((P&&Math.hypot(P.x,P.z)<17)||h>=1245)lanternScene(W.API)}else if(d===2&&h>=1260&&!s.zz2&&s.lant&&s.cr2){s.zz2=1;X.sv();zzScene(2)}}
 function zzScene(n){var me=NM(),an=AN(),ar=true/* 11-23: 아저씨는 늘 함께 */;window.__storyOn=1;try{CH.sfx('sigh')}catch(e){}
  var L=n===1?[{n:'단비',t:'(단비가 눈을 비비며 소매를 잡아당긴다) 오빠아… 나 졸려어…'},{n:me,t:'벌써? 아직 불빛이 이렇게 예쁜데.'},{n:'단비',t:'벌써 새벽 한 시래… 다리 아파… 잘래애… 지금 잘래애…'},{n:'단비',t:'(털썩 주저앉더니 오빠 다리에 매달려 징징거린다) 자자아~ 응? 자자아아~'},
    ar?{n:an,t:'허허, 이 녀석 한번 졸리기 시작하면 아무도 못 말린다. 광장 옆 잔치 여관에서 자고 내일 또 놀자.'}:{n:me,t:'(이러다 여기서 잠들겠어… 광장 옆 잔치 여관으로 가자)'},{n:'단비',t:'응… 내일 또 놀 거야… 약속…'}]
@@ -10508,16 +10508,121 @@ function roomScene(A,sh){var z=S(),me=NM(),an=AN(),ar=true/* 11-23: 아저씨는
       {n:me,t:'(…이렇게 둘러앉아 밥을 먹는 거, 처음인 것 같다. 이상하게 배보다 마음이 먼저 부르다)'}].filter(Boolean),null,function(){window.__storyOn=0;
       try{CH.gainFx({small:true,kind:'heal',head:'🥧 다 같이 한 끼',icon:'<span style="font-size:72px">🥧</span>',title:'체력이 가득 찼다!',sub:'기운도 조금 차올랐다',to:'.vgscr.on .vghud'})}catch(e){}})}},
     {t:'다음에 올게요',fn:function(){window.__storyOn=0;delete z.pieA;X.sv()}}])},1100);return}
- if(sh.id==='pzb'&&(h>=1140||h<300)){var BD=[['youth',-5.2,-1.6,'떠돌이 악단 · 피리'],['uncle',-5.2,0,'떠돌이 악단 · 북'],['lady',-5.2,1.6,'떠돌이 악단 · 노래']].map(function(p,i){var n=A.npc(rch(p[0],rngS(950+i)),p[1],p[2],{wander:0,rot:Math.PI/2,scale:1.05,name:p[3]});n.R=0;return n});
-  var nt=[];for(var i=0;i<6;i++){var sp=A.textSprite(T,i%2?'♫':'♪','rgba(0,0,0,0)','#ffe08a',.5);sp.position.set(-4.6,2,-1.6+i*.6);A.sc.add(sp);nt.push(sp)}
+ if(sh.id==='pzb'&&sgNight()){var BD=[['youth',-5.2,-1.6,'떠돌이 악단 · 피리'],['uncle',-5.2,0,'떠돌이 악단 · 북'],['lady',-5.2,1.6,'떠돌이 악단 · 류트']].map(function(p,i){var n=A.npc(rch(p[0],rngS(950+i)),p[1],p[2],{wander:0,rot:Math.PI/2,scale:1.05,name:p[3]});n.R=0;return n});
+  var nt=[];for(var i=0;i<6;i++){var sp=A.textSprite(T,i%2?'♫':'♪','rgba(0,0,0,0)','#ffe08a',.5);sp.position.set(-4.6,2,-1.6+i*.6);sp.sgk=1;A.sc.add(sp);nt.push(sp)}
   A.ANIM.push(function(tt){if(!WORLD||WORLD.API!==A)return;BD.forEach(function(n,i){try{n.o.position.y=Math.abs(Math.sin(tt/260+i))*.08}catch(e){}});nt.forEach(function(sp,i){var k=((tt/2400)+i/6)%1;sp.position.set(-4.4+k*2.2,1.8+k*1.8,-1.8+i*.7+Math.sin(tt/500+i)*.2);sp.material.opacity=1-k})});
-  var hat=A.npc(rch('uncle',rngS(77)),2.2,2.2,{wander:0,rot:-Math.PI*.75,scale:1.05,name:'모자 쓴 아저씨',talk:function(){try{CH.sfx('talk')}catch(e){}dlg([{n:'모자 쓴 아저씨',t:['오늘은 내기 없다! 잔치잖아, 허허.','사흘째 밤 불꽃놀이가 그렇게 크다더라. 그때 또 보자고!','악단 노래 좋지? 이런 밤은 일 년에 한 번이라고!'][Math.floor(Math.random()*3)]}])}});hat.R=0;
-  if(!z.band){z.band=1;X.sv();window.__rsP=1;setTimeout(function(){window.__rsP=0;if(!WORLD||WORLD.API!==A||window.__storyOn)return;window.__storyOn=1;try{CH.sfx('cheer')}catch(e){}
-   dlg([{n:'',t:'(구석 무대에서 떠돌이 악단이 흥겨운 곡을 연주하기 시작한다. 사람들이 잔을 부딪치며 박자에 맞춰 발을 구른다)'},
-    {n:'모자 쓴 아저씨',t:'어이! 별빛 마을 꼬마 아닌가! 여기서 또 보네!'},{n:'모자 쓴 아저씨',t:q.bet?'마을 식당에서 맥주 내기 했던 거 기억나지? 오늘은 잔치니까 내기는 쉬고… 보리 우유 한 잔은 내가 산다!':'잔치 날 밤에 꼬마 혼자 맥주집이라니, 허허. 보리 우유 한 잔은 내가 산다!'},
-    ar?{n:an,t:'허허, 저 양반 여기까지 왔구먼. 자네도 잔치는 못 참지.'}:null,{n:me,t:'고맙습니다! 잘 마실게요.'},
-    danOn()?{n:'단비',t:'(악단 앞에서 빙글빙글 돌며) 오빠! 이 노래 나 알아! 엄마가 맨날 부르는 거야!'}:null].filter(Boolean),null,function(){window.__storyOn=0;bothCtx(function(c){inCtx(c,function(){HPS().hp=null})});X.sv();
-    try{CH.gainFx({small:true,kind:'heal',head:'🥛 보리 우유 한 잔',icon:'<span style="font-size:72px">🎶</span>',title:'체력이 가득 찼다!',sub:'모자 쓴 아저씨가 한 잔 샀다',to:'.vgscr.on .vghud'})}catch(e){}})},1200)}}}
+  var hat=A.npc({t:'h',g:'m',sk:1,p:{hg:1,bd:0,hr:0,hc:3,fs:2,eb:0,et:1,ez:2,ec:0,er:0,no:1,ms:1,mo:0,tp:2,bt:7,ht:5,ou:0,sh:7,wt:0,br:0,hb:0,ea:0,gl:0,bg:0}},2.2,2.2,{wander:0,rot:-Math.PI*.75,scale:1.05,name:'모자 쓴 아저씨',talk:function(){try{CH.sfx('talk')}catch(e){}dlg([{n:'모자 쓴 아저씨',t:['오늘은 내기 없다! 잔치잖아, 허허.','사흘째 밤 불꽃놀이가 그렇게 크다더라. 그때 또 보자고!','악단 노래 좋지? 이런 밤은 일 년에 한 번이라고!'][Math.floor(Math.random()*3)]}])}});hat.R=0;
+  sgHat(hat);sgRoom(A,BD)}}
+/* ===== 12-31 첫돌 잔치 밤의 노래: 맥주집 악단이 단비 엄마가 부르는 노래를 끝까지 한 번 연주 (선생님이 고르신 곡 vg/bgm_danbi.mp3) =====
+   s.song = 다 들은 때 · 처음에는 끝까지, 들은 뒤에는 악단에게 부탁해 다시 듣기(건너뛰기 됨) · 노래 동안 마을 시간은 멈춤 */
+var SGK='danbi',SG_ON=0;
+function sgNight(){var h=hm();return h>=1140||h<(sgNeed()?420:300)}
+/* 아직 안 들었고 단비와 잔치 중(발코니를 본 뒤)인가 */
+function sgNeed(){var q=QS(),s=S();return !!(q.pzIn&&!q.stRumor&&!q.uIn&&!q.ruin&&danOn()&&s.balc&&!s.song)}
+function sgMode(){try{var v=localStorage.getItem('vgsnd');return v==null?2:+v}catch(e){return 2}}
+function sgPre(){try{if(!sgPre.p){sgPre.p=1;fetch('vg/bgm_'+SGK+'.mp3').then(function(r){return r.arrayBuffer()}).catch(function(){sgPre.p=0})}}catch(e){}}
+/* 자려고 할 때 단비가 붙잡는 말 */
+function sgSleep(){if(!sgNeed()||fday()>2||window.__tSkip)return false;try{CH.sfx('talk')}catch(e){}
+ dlg([{n:'단비',t:sgNight()?'오빠! 맥주집에 악단 왔잖아! 우리 아직 노래 안 들었어! 딱 한 곡만 듣고 자자, 응?':'벌써 자면 안 돼! 이따 밤 7시에 맥주집에 떠돌이 악단이 온댔어! 노래 듣고 자야 돼!'}]);return true}
+/* 1초마다: 밤 7시부터 귀띔 → 늦으면 단비가 끌고 감. 참이면 다른 밤 장면(졸려요)은 노래 뒤로 미룸 */
+function sgCheck(d,h){if(!sgNeed()||(d!==1&&d!==2))return false;var s=S(),W=WORLD,z=String(W.zone||'');try{if(MG)return false}catch(e){}
+ if(!sgNight())return false;
+ if(z==='pzb'){if(SG_ON||window.__rsP)return true;if(!W.API.sgBD){/* 저녁부터 안에 있던 사람 */window.__storyOn=1;blackOut('해가 지자, 떠돌이 악단이 구석 무대로 올라온다…',function(){window.__storyOn=0;CH.fest.room('pzb')},2200)}return true}
+ if(d===2&&!s.lant&&h>=1170)return false;/* 둘째 날은 소원 등불 먼저 */
+ if((d===1&&(h>=1350||h<420))||(d===2&&(h>=1260||h<420)&&s.cr2&&s.lant)){sgDrag();return true}
+ if(!s.songH&&z==='pz'){s.songH=1;X.sv();sgPre();window.__storyOn=1;try{CH.sfx('talk')}catch(e){}
+  dlg([{n:'',t:'(광장 한쪽, 맥주집 창문으로 노란 불빛과 함께 피리 소리가 새어 나온다)'},{n:'단비',t:'오빠, 들려? 저기 맥주집! 음악 소리 난다! 우리도 들어가 보자!'}],null,function(){window.__storyOn=0});return true}
+ return false}
+function sgDrag(){var an=AN();window.__storyOn=1;sgPre();try{CH.sfx('talk')}catch(e){}
+ dlg([{n:'단비',t:'(소매를 덥석 붙잡는다) 오빠! 저기서 노래 나온다니까! 다 끝나기 전에 가자, 빨리!'},{n:an,t:'허허, 이 녀석 고집을 누가 꺾겠냐. 그래, 한 곡만 듣고 가자.'}],null,function(){
+  blackOut('단비 손에 이끌려 맥주집으로 들어갔다…',function(){window.__storyOn=0;CH.fest.room('pzb')},2200)})}
+/* 악단이 든 악기 */
+function sgTools(A,BD){var T=A.T,wd=A.std(0x8a5a2a),lt=A.std(0xe8cfa0),dk=A.std(0x3a2414);function on(n,f){var g=new T.Group();f(g);n.o.add(g);return g}
+ function m(g,geo,mt,x,y,z,rx,ry,rz){var o=new T.Mesh(geo,mt);o.position.set(x,y,z);o.rotation.set(rx||0,ry||0,rz||0);g.add(o);return o}
+ BD[0].sgT=on(BD[0],function(g){m(g,new T.CylinderGeometry(.035,.035,.72,8),lt,.3,1.12,.5,0,0,1.35)});
+ BD[1].sgT=on(BD[1],function(g){m(g,new T.CylinderGeometry(.34,.3,.46,16),wd,0,.62,.62);m(g,new T.CylinderGeometry(.35,.35,.05,16),lt,0,.87,.62)});
+ BD[2].sgT=on(BD[2],function(g){var b=m(g,new T.SphereGeometry(.3,14,10),wd,-.06,.78,.46);b.scale.set(1.1,1,.5);m(g,new T.CylinderGeometry(.09,.09,.02,12),dk,-.06,.78,.62,Math.PI/2);m(g,new T.BoxGeometry(.62,.08,.05),dk,.42,.94,.5,0,0,.32)})}
+/* 노래 장면. again = 다시 듣기 */
+function sgScene(A,BD,again,done){if(SG_ON)return;SG_ON=1;var W=WORLD,T=A.T,s=S(),me=NM(),an=AN(),m0=gmin(),dead=0,end=0,GR=[];
+ window.__storyOn=1;window.__noFollow=1;
+ function fig(ch,sc,x,z,r){var g=CH.hero3d(T,ch);g.scale.setScalar(sc);g.position.set(x,0,z);g.rotation.y=r;A.sc.add(g);GR.push(g);return g}
+ var DN=danOn()?fig(danCh(),.95,-2.7,.1,-1.57):null,AR=fig(archerChar(),1.15,.15,-2.0,-1.35);try{archGear(T,AR)}catch(e){}(function(){var mg=new T.Mesh(new T.CylinderGeometry(.11,.1,.24,12),A.std(0xffd24a)),fo=new T.Mesh(new T.CylinderGeometry(.115,.115,.05,12),A.std(0xfff6e0));mg.position.set(-.44,.86,.34);fo.position.y=.13;mg.add(fo);AR.add(mg)})();
+ var P0=[W.P.x,W.P.z];W.P.x=1.15;W.P.z=-.75;
+ var V={t:0,dur:168,k:0,spin:0,face:-1.57,cx:-2.7,cz:.1,go:null},lt=0,hid=[];
+ /* 이름표·발밑 고리·조작 단추는 노래 동안 안 보이게 */
+ A.sc.traverse(function(x){if((x.isSprite&&!x.sgk)||(x.isMesh&&x.geometry&&x.geometry.type==='RingGeometry'&&x.renderOrder===998)){hid.push([x,x.material.opacity]);x.material.opacity=0}else if(x.isMesh&&x.visible&&x.geometry&&x.geometry.type==='SphereGeometry'&&x.position.y>2.2&&Math.abs(x.position.x)<1){hid.push([x,-1]);x.visible=false}/* 가운데 등은 카메라를 가림 */});var scr=document.querySelector('#vgf');if(scr)scr.classList.add('sgcin');
+ A.ANIM.push(function(tt){if(dead||WORLD!==W)return;var dt=lt?Math.min(.05,(tt-lt)/1000):.016;lt=tt;W.P.x=1.15;W.P.z=-.75;W.P.vy=0;try{W.hero.rotation.y=-1.25}catch(e){}
+  if(DN){var sp=0,y=0;V.spin+=((V.dance||0)-V.spin)*Math.min(1,dt*1.6);var a=tt/1000*.55;
+   if(V.go){var gx=V.go[0]-DN.position.x,gz=V.go[1]-DN.position.z,gd=Math.hypot(gx,gz);if(gd>.12){sp=2.2;DN.position.x+=gx/gd*sp*dt;DN.position.z+=gz/gd*sp*dt;V.face=Math.atan2(gx,gz)}else{V.go=null;V.face=V.end}}
+   if(V.spin>.02&&!V.go){DN.rotation.y+=dt*2.1*V.spin;DN.position.x+=(V.cx+Math.cos(a)*.42*V.spin-DN.position.x)*Math.min(1,dt*3);DN.position.z+=(V.cz+Math.sin(a)*.42*V.spin-DN.position.z)*Math.min(1,dt*3);sp=1.1*V.spin;y=Math.abs(Math.sin(tt/330))*.09*V.spin}
+   else{var df=V.face-DN.rotation.y;while(df>Math.PI)df-=Math.PI*2;while(df<-Math.PI)df+=Math.PI*2;DN.rotation.y+=df*Math.min(1,dt*6)}
+   DN.position.y=y;try{DN.userData.animate(dt,sp/5,false)}catch(e){}}
+  try{AR.userData.animate(dt,0,false)}catch(e){}AR.rotation.z=Math.sin(tt/1500)*.02;
+  BD.forEach(function(n,i){try{n.o.rotation.z=Math.sin(tt/900+i*1.3)*.05;if(n.sgT)n.sgT.position.y=i===1?0:Math.sin(tt/450+i)*.015}catch(e){}})});
+ /* 화면 위: 글자 · 노래가 얼마나 남았는지 · (다시 들을 때, 소리가 꺼졌을 때, 못 받았을 때만) 건너뛰기 */
+ var o=document.createElement('div');o.className='sgov';o.innerHTML='<div class="sgtop"><span class="sgn">🎶</span><i><b></b></i>'+(CH.sndBtn?CH.sndBtn():'')+'</div><button type="button" class="sgskip" hidden>건너뛰기 ▸</button><div class="sgcap"><small></small><p></p></div>';document.body.appendChild(o);
+ ['pointerdown','touchstart','click'].forEach(function(e){o.addEventListener(e,function(v){v.stopPropagation()})});
+ var bar=o.querySelector('i b'),cap=o.querySelector('.sgcap'),sk=o.querySelector('.sgskip');
+ function say9(n,t){cap.classList.remove('on');setTimeout(function(){if(dead)return;if(!t)return;cap.querySelector('small').textContent=n||'';cap.querySelector('small').style.display=n?'':'none';cap.querySelector('p').innerHTML=t;cap.classList.add('on')},420)}
+ function cam(p,l,f,ms){try{camGlide({p:p,l:l,f:f},ms)}catch(e){}}
+ function dance(v){return function(){V.dance=v}}
+ /* [노래의 몇 할쯤, 하는 일] — 곡 길이에 맞춰 저절로 넘어감 */
+ var L=[[0,function(){cam([4.6,4.3,.6],[-4.4,1.0,-.05],50,2600)}],
+  [.03,function(){say9('','(단비가 두 팔을 벌리고, 악단 앞에서 천천히 빙글빙글 돈다)');dance(1)()}],
+  [.11,function(){cam([1.3,2.3,.9],[-3.0,.95,.1],46,7000)}],
+  [.14,function(){say9('단비','이거 엄마가 나 재울 때 부르는 거야! 엄마는 더 천천히 불러. 그럼 나 끝까지 못 듣고 잠들어 버려!')}],
+  [.25,function(){say9('','')}],
+  [.27,function(){cam([-3.9,4.3,-2.6],[2.2,.3,2.2],52,5000);say9('','(왁자지껄하던 손님들이 하나둘 잔을 내려놓고 무대를 바라본다)')}],
+  [.37,function(){cam([1.7,2.05,.1],[2.2,1.0,2.2],56,3200);say9('모자 쓴 아저씨','…이 곡은 어딜 가나 사람을 조용하게 만든단 말이지. 허허, 눈에 맥주 거품이 들어갔나.')}],
+  [.46,function(){say9('','')}],
+  [.48,function(){cam([-4.6,2.3,-1.75],[.35,1.0,-1.95],49,5000)}],
+  [.51,function(){say9('','('+an+'가 잔을 든 채 멈춰 있다. 한 모금도 마시지 않고, 악단 쪽만 본다)')}],
+  [.59,function(){say9(an,'…이 노래를 밖에서 들을 줄은 몰랐구나.')}],
+  [.67,function(){say9('','');cam([2.0,4.2,.1],[-3.9,.75,0],48,9000)}],
+  [.70,function(){say9(me,'(처음 듣는 노래인데… 이상하게 마음이 놓인다. 누가 이마를 짚어 주는 것 같다)')}],
+  [.79,function(){dance(0)();V.end=-.9;V.go=[-.35,-2.95];V.cx=-.35;V.cz=-2.95;cam([-4.9,2.5,-2.3],[.1,.9,-2.5],50,5000)}],
+  [.81,function(){say9('단비','(숨을 헐떡이며 아빠 옆에 바짝 붙는다) 나 이거 다 외워 놓을 거야! 나중에 크면 내가 엄마한테 불러 줘야지!')}],
+  [.90,function(){say9('','');cam([4.4,5.8,.4],[-2.8,.2,-.5],54,10000)}],
+  [.945,function(){say9('','(마지막 음이 천장까지 올라갔다가, 천천히 사라진다)')}]];
+ function fin(skip){if(dead)return;dead=1;clearInterval(iv);window.__fmus=null;SG_ON=0;
+  try{setG(m0)}catch(e){}/* 노래 듣는 동안 마을 시간은 안 감 */
+  o.classList.add('out');setTimeout(function(){o.remove()},700);GR.forEach(function(g){try{A.sc.remove(g)}catch(e){}});window.__noFollow=0;BD.forEach(function(n){try{n.o.rotation.z=0}catch(e){}});
+  hid.forEach(function(h){try{if(h[1]<0)h[0].visible=true;else h[0].material.opacity=h[1]}catch(e){}});if(scr)scr.classList.remove('sgcin');if(WORLD!==W){window.__storyOn=0;return}W.P.x=P0[0];W.P.z=P0[1];try{camHome(1500)}catch(e){W.camOv=null;W.camShow=0}
+  s.song=s.song||Date.now();s.band=1;X.sv();done&&done(skip)}
+ sk.onclick=function(){fin(1)};try{L[0][1]();V.k=1}catch(e){}if(again)sk.hidden=false;
+ window.__fmus='f:'+SGK;var t0=Date.now(),beg=null,lastT=0,wall=Date.now(),off=0,note=0;
+ var iv=setInterval(function(){if(dead)return;if(WORLD!==W||!document.body.contains(o)){fin(1);return}
+  if(document.hidden){wall=Date.now();return}
+  var b=null;try{b=CH.__fb()}catch(e){}var live=b&&b.ok&&b.k===SGK&&b.src&&b.name==='f:'+SGK,mute=sgMode()!==2,now=Date.now(),st=Math.min(1,(now-wall)/1000);wall=now;
+  if(live&&b.st==='running'&&!mute){if(beg===null||b.t<lastT){beg=b.t-(beg===null?0:V.t)}lastT=b.t;V.dur=b.e-b.s;V.t=b.t-beg;off=0;if(note){note=0;say9('','')}if(!again)sk.hidden=true}
+  else{off+=st;/* 소리를 껐거나 못 받은 때: 기다리지 않게 건너뛰기를 보여 줌 */
+   if(off>(mute?1:9)){sk.hidden=false;if(!note){note=1;say9('',mute?'🔇 소리가 꺼져 있어요. 위의 단추를 눌러 🔊로 바꾸면 노래가 들려요':'노래를 받는 중이에요… 인터넷이 느리면 건너뛰어도 돼요')}}return}
+  var k=V.t/V.dur;bar.style.width=Math.min(100,k*100)+'%';
+  while(V.k<L.length&&k>=L[V.k][0]){try{L[V.k][1]()}catch(e){console.error(e)}V.k++}
+  if(V.t>=V.dur-.25)fin(0)},120)}
+/* 모자 쓴 아저씨: 가까이 비추면 머리카락이 벙거지를 뚫고 나와서, 모자 둥근 부분만 머리를 다 덮게 키움 */
+function sgHat(n){try{n.o.traverse(function(x){if(x.isMesh&&x.geometry&&x.geometry.type==='SphereGeometry'&&x.material.color&&x.material.color.getHex()===0xb8a278){x.scale.x*=1.09;x.scale.z*=1.1;x.scale.y*=1.09;x.position.y+=.06}})}catch(e){}}
+/* 맥주집에 들어왔을 때 (roomScene 이 부름) */
+function sgRoom(A,BD){var z=S(),an=AN(),me=NM(),q=QS(),D=danOn(),old=!!z.band&&!z.song;A.sgBD=BD;sgPre();try{sgTools(A,BD)}catch(e){console.error(e)}
+ function reward(first){window.__storyOn=0;if(!first)return;bothCtx(function(c){inCtx(c,function(){HPS().hp=null})});X.sv();
+  try{CH.gainFx({small:true,kind:'heal',head:'🥛 보리 우유 한 잔',icon:'<span style="font-size:72px">🎶</span>',title:'체력이 가득 찼다!',sub:'모자 쓴 아저씨가 한 잔 샀다',to:'.vgscr.on .vghud'})}catch(e){}}
+ function after(first){return function(skip){window.__storyOn=1;try{CH.sfx('cheer')}catch(e){}dlg((skip?[]:[{n:'',t:'(잠깐 아무 말도 없다가… 맥주집이 떠나갈 듯 박수가 터진다)'},D?{n:'단비',t:'(제일 크게 손뼉을 치며) 한 번 더! 한 번 더!'}:null,{n:an,t:'허허, 다음에 또 듣자. 좋은 노래는 아껴 듣는 거다.'}]).concat([first?{n:'',t:'(모자 쓴 아저씨가 식은 보리 우유 대신 따뜻한 것으로 한 잔 더 밀어 준다)'}:null]).filter(Boolean).concat(skip&&!first?[{n:'떠돌이 악단 · 피리',t:'언제든 또 들으러 오렴.'}]:[]),null,function(){reward(first)})}}
+ BD.forEach(function(n){n.R=0});
+ A.trigger(-3.9,1.9,1.5,'🎶 악단에게 말 걸기',function(){if(window.__storyOn||SG_ON)return;if(!S().song&&D)return;try{CH.sfx('talk')}catch(e){}
+  dlg([{n:'떠돌이 악단 · 피리',t:'그 느린 곡 말이냐? 어느 마을에 가도 그 곡을 청하는 손님이 꼭 하나씩 있더구나.'}],[{t:'🎶 한 번 더 들려주세요',fn:function(){sgScene(A,BD,true,after(false))}},{t:'다음에 들을게요',fn:function(){}}])},false);
+ if(z.song)return;window.__rsP=1;setTimeout(function(){window.__rsP=0;if(!WORLD||WORLD.API!==A||window.__storyOn||SG_ON)return;window.__storyOn=1;try{CH.sfx('cheer')}catch(e){}
+  var L=old?[{n:'',t:'(구석 무대에서 떠돌이 악단이 흥겨운 곡을 연주하고 있다)'},{n:'모자 쓴 아저씨',t:'어이, 별빛 마을 꼬마! 또 왔구나. 마침 잘 왔다, 오늘 제일 좋은 곡은 이제부터라더라!'}]
+   :[{n:'',t:'(구석 무대에서 떠돌이 악단이 흥겨운 곡을 연주하기 시작한다. 사람들이 잔을 부딪치며 박자에 맞춰 발을 구른다)'},
+    {n:'모자 쓴 아저씨',t:'어이! 별빛 마을 꼬마 아닌가! 여기서 또 보네!'},{n:'모자 쓴 아저씨',t:q.bet?'마을 식당에서 맥주 내기 했던 거 기억나지? 오늘은 잔치니까 내기는 쉬고… 보리 우유 한 잔은 내가 산다!':'잔치 날 밤에 꼬마가 맥주집이라니, 허허. 보리 우유 한 잔은 내가 산다!'},
+    {n:an,t:'허허, 저 양반 여기까지 왔구먼. 자네도 잔치는 못 참지.'},{n:me,t:'고맙습니다! 잘 마실게요.'}];
+  L.push({n:'',t:'(그때 악단이 고개를 맞대고 숨을 고르더니, 곡이 바뀐다. 이번에는 느리고, 어딘가 그리운 노래다)',onShow:function(){window.__fmus='f:'+SGK}});
+  L.push(D?{n:'단비',t:'(귀를 쫑긋 세우더니 벌떡 일어난다) 오빠! 이 노래 나 알아! 엄마가 맨날 부르는 거야!'}:{n:me,t:'(…좋은 노래다)'});
+  dlg(L,null,function(){sgScene(A,BD,false,after(true))})},1200)}
+(function(){var st=document.createElement('style');st.textContent='.sgov{position:fixed;inset:0;z-index:99990;touch-action:none;background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,0) 16%,rgba(0,0,0,0) 62%,rgba(0,0,0,.6));transition:opacity .6s;animation:sgin .9s}.sgov.out{opacity:0;pointer-events:none}@keyframes sgin{from{opacity:0}}'
+ +'.sgtop{position:absolute;top:calc(14px + env(safe-area-inset-top));left:16px;right:16px;display:flex;align-items:center;gap:10px}.sgtop i{flex:1;height:6px;border-radius:4px;background:rgba(255,255,255,.28);overflow:hidden}.sgtop i b{display:block;height:100%;width:0;background:#ffd98a;border-radius:4px}.sgn{font-size:20px;line-height:1}.sgtop .vgsnd{font-size:20px;background:rgba(40,26,14,.72);border:0;border-radius:12px;min-width:44px;min-height:44px;color:#fff}'
+ +'.sgskip{position:absolute;top:calc(68px + env(safe-area-inset-top));right:16px;font:inherit;font-size:16px;font-weight:700;color:#fff4dc;background:rgba(40,26,14,.78);border:1px solid rgba(255,224,160,.5);border-radius:14px;padding:11px 16px;min-height:44px}.sgskip[hidden]{display:none}.vgscr.sgcin>*:not(canvas):not(.vgnight):not(.vgdlg){opacity:0!important;pointer-events:none!important}'
+ +'.sgcap{position:absolute;left:18px;right:18px;bottom:calc(46px + env(safe-area-inset-bottom));text-align:center;color:#fff8ea;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 12px rgba(0,0,0,.6);max-width:560px;margin:0 auto}.sgcap.on{opacity:1;transform:none}.sgcap small{display:block;font-size:15px;font-weight:800;color:#ffd98a;margin-bottom:5px}.sgcap p{margin:0;font-size:18px;line-height:1.6;font-weight:600;word-break:keep-all}';document.head.appendChild(st)})();
+window.__song={need:sgNeed,on:function(){return SG_ON},st:function(){return S()}};
 
 /* ===== 2026-11-22 22:17 정자 → 회전목마 · 1일째 줄이 길어 못 탐 → 2일째 단비 탑승(⭐5) → 3일째 "갔다 와서 태워 줄게" ===== */
 var CR=null,CX=27,CZ=-25;
@@ -10924,8 +11029,8 @@ function leaveScene(){var A=WORLD&&WORLD.API,rv=RV(),me=NM(),an=AN(),ar=true/* 1
   QS().rfplan&&ar?{n:an,t:'하나는 딸한테, 하나는 친구 딸한테. …전해 줄 게 둘이나 되니, 우린 쉽게 못 죽겠구나.'}:null,
   QS().rfplan&&ar?{n:me,t:'네. 둘 다, 꼭 직접 전해요.'}:null,
   QS().rfplan&&!ar?{n:'',t:'(기름 먹인 천에 싸인 설계도를 품 안에서 다시 한번 여몄다. 전해 줄 사람이 있는 한… 쓰러질 수 없다)'}:null,
-  (QS().pz&&QS().pz.band)?{n:'',t:'(성문을 나서려는데, 나도 모르게 콧노래가 새어 나왔다. 잔치 밤 맥주집에서 악단이 연주하던… 단비가 「엄마가 맨날 부르는 노래」라며 빙글빙글 돌던 그 노래)'}:null,
-  (QS().pz&&QS().pz.band&&ar)?{n:an,t:'……그 노래.'}:null,(QS().pz&&QS().pz.band&&ar)?{n:an,t:'그 사람이 단비 재울 때마다 부르던 노래다. …멈추지 마라. 끝까지 불러 다오.'}:null,
+  {n:'',onShow:function(){window.__fmus='f:danbi'},t:(QS().pz&&(QS().pz.band||QS().pz.song))?'(성문을 나서려는데, 나도 모르게 콧노래가 새어 나왔다. 잔치 밤 맥주집에서 악단이 연주하던… 단비가 「엄마가 맨날 부르는 노래」라며 빙글빙글 돌던 그 노래)':'(성문을 나서려는데, 나도 모르게 콧노래가 새어 나왔다. 잔치 밤마다 맥주집 창문으로 흘러나오던… 단비가 「엄마가 맨날 부르는 노래」라며 따라 흥얼거리던 그 노래)'},
+  ar?{n:an,t:'……그 노래.'}:null,ar?{n:an,t:'그 사람이 단비 재울 때마다 부르던 노래다. …멈추지 마라. 끝까지 불러 다오.'}:null,
   {n:'',t:'(마지막으로 뒤를 돌아보았다. 잿더미 위로 가느다란 연기가 하늘로 올라가고 있었다)'},
   ar?{n:an,t:'…언젠가, 다들 돌아올 거다. 촌장님도, 목수네도. 이 마을 사람들, 보기보다 질기거든. 무너진 걸 다시 쌓는 데는… 이골이 난 사람들이야.'}:null,/* 11-23 선생님: 마을 사람들은 물의 나라 변두리로 흩어짐 · 왕국 재건 때 돌아옴 */
   ar?{n:an,t:'…그러고 보니, 제대로 말한 적이 없구나. 내 이름은 실반이다.'}:null,ar?{n:me,t:'실반… 아저씨.'}:null,
