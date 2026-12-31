@@ -1816,7 +1816,9 @@ img.crn{width:1.08em;height:1.08em;vertical-align:-.2em;display:inline-block;mar
 <script>document.write('<script src="data.js?v='+Date.now()+'"><\/script>')</script>
 <script>
 const CLASS_LABEL = "중1 C반";
-try{document.getElementById("plaque").textContent=CLASS_LABEL;}catch(e){}
+var CLASS_SHOW=(function(){try{var d=new Date();return (d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate())>=20270101?"중2 C반":CLASS_LABEL}catch(e){return CLASS_LABEL}})();/* 2026-12-31 학년 올리기: 2027-01-01부터 화면에 보이는 반 이름만 새 학년으로. 저장 이름 CLASS_LABEL은 절대 바꾸지 않음(바꾸면 학생 캐릭터·기록이 사라짐) */
+try{document.getElementById("plaque").textContent=CLASS_SHOW;}catch(e){}
+try{if(CLASS_SHOW!==CLASS_LABEL){document.title=CLASS_SHOW+" 수업 필기장";var _h1=document.querySelector("header.board h1");if(_h1)_h1.textContent=CLASS_SHOW;var _rc=document.querySelectorAll(".rec-card .rt span");for(var _i=0;_i<_rc.length;_i++)_rc[_i].textContent=_rc[_i].textContent.split("중1 C 이름").join("중2 C 이름");/* 아이폰 사이트(GitHub)용: 홈 화면에 새로 추가할 때 보이는 이름·아이콘도 새 학년으로 (아티팩트에는 이 태그가 없어 아무 일도 안 함) */var _m=document.querySelector('meta[name="apple-mobile-web-app-title"]');if(_m)_m.setAttribute("content","중2C");var _l=document.querySelector('link[rel="manifest"]');if(_l)_l.setAttribute("href","manifest-2027.json");var _t=document.querySelector('link[rel="apple-touch-icon"]');if(_t)_t.setAttribute("href","icon-2027-180.png");var _f=document.querySelector('link[rel="icon"]');if(_f&&/icon-192/.test(_f.getAttribute("href")||""))_f.setAttribute("href","icon-2027-192.png");}}catch(e){}
 /* 이 반의 자료만 들어 있습니다: books(교재), notebooks(필기장), blocks(블록별 회차 진도·숙제) */
 const DATA = (window.NB_DATA&&typeof window.NB_DATA==="object")?window.NB_DATA:{"books":[],"notebooks":[],"blocks":[],"groups":[]};
 
@@ -2110,7 +2112,7 @@ function openNb(i,push){
   n.pages.forEach((u,k)=>{
     const w=el("div","pg"); const pi=el("div","pi"); const im=document.createElement("img"); im.src=u; im.alt=n.title+" "+(k+1)+"쪽"; im.loading=k<2?"eager":"lazy";
     im.addEventListener("load",()=>{ if(im.naturalHeight) pi.style.setProperty("--ar",(im.naturalWidth/im.naturalHeight).toFixed(4)); });
-    pi.append(im, el("span","fm","중1 C반 수업 자료 · 무단 복제 금지"));
+    pi.append(im, el("span","fm",(typeof CLASS_SHOW!=="undefined"?CLASS_SHOW:CLASS_LABEL)+" 수업 자료 · 무단 복제 금지"));
     w.append(pi, el("span","pn",(k+1)+" / "+n.pages.length)); box.appendChild(w);
   });
   box.scrollTop=0; box.scrollLeft=0; $("viewer").classList.add("on"); document.body.style.overflow="hidden"; CURI=i; updNbNav();
