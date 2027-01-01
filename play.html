@@ -3170,13 +3170,17 @@ body:has(.vgscr.on .vgmenu:not([hidden])) :is(.vgjoy,.vgjump){visibility:hidden!
 /* 설명서 */
 html body .mnbook .mnw{width:min(740px,96vw)!important;max-width:none!important;height:96vh;max-height:96vh!important}html body .mnbook .mnhd{padding-top:5px!important;padding-bottom:5px!important}html body .mnbook .mnft{padding-top:5px!important;padding-bottom:5px!important}html body .mnbook .mnchd{display:grid;grid-template-columns:290px minmax(0,1fr);column-gap:16px;align-items:start}html body .mnbook .mnchd>.mna{grid-column:1;grid-row:1/12}html body .mnbook .mnchd>:not(.mna){grid-column:2}
 }
+/* mnturn2 01-01 23:35 선생님 「세로로 하기 버튼」: 눈에 잘 띄는 파란 단추 */
+html body .vgscr .vgmenu .mngrid>.mnturn{background:linear-gradient(#5fa8ef,#2f6fc4)!important;color:#fff!important;border-color:#24589c!important;text-shadow:0 1px 2px #0006}
+@media (orientation:landscape) and (max-height:520px){html body .vgscr .vgmenu .mngrid>.mnturn{order:8;min-height:42px;font-size:16px!important}html body .vgscr .vgmenu .mngrid>.mnturn b{font-size:15px}}
+@media (orientation:portrait){html body .vgscr .vgmenu .mngrid>.mnturn{grid-column:1/-1}}
 </style>
 <script>/* 게임 화면이 켜져 있는지 보고 틀에 알림 (필기장·문제 풀기로 돌아오면 세로) */
 (function(){var P=window.__SH,D=document;if(!P)return;
 function vis(e){if(!e)return false;var c=getComputedStyle(e);return c.display!=='none'&&c.visibility!=='hidden'}
 function game(){return !!(D.querySelector('.vgscr.on,.warb,.epi,#zcov,#zcov2,.bcover')||vis(D.getElementById('mono'))||vis(D.getElementById('chRoom'))||vis(D.getElementById('chEnter'))||D.querySelector('.gdrm'))}
 /* 메뉴에 「세로로 보기·가로로 보기」 단추 — game.js 는 그대로 두고 여기서 넣음 */
-function btn(){var f=D.querySelectorAll('.vgmenu .mnfs');for(var i=0;i<f.length;i++){var m=f[i].parentNode;if(m.querySelector('.mnturn'))continue;var b=D.createElement('button');b.type='button';b.className='mnturn';b.innerHTML='🔄<b>'+(P.wide()?'세로로 보기':'가로로 보기')+'</b>';f[i].after(b)}}
+function btn(){var f=D.querySelectorAll('.vgmenu .mnfs');for(var i=0;i<f.length;i++){var m=f[i].parentNode;if(m.querySelector('.mnturn'))continue;var b=D.createElement('button');b.type='button';b.className='mnturn';b.innerHTML='🔄<b>'+(P.wide()?'세로로 하기':'가로로 하기')+'</b>';f[i].after(b)}}
 /* 메뉴 단추 수에 맞춰 빈칸 없이 */
 function fitm(){var g=D.querySelectorAll('.vgscr.on .vgmenu:not([hidden]) .mngrid');for(var i=0;i<g.length;i++){var L=[].filter.call(g[i].children,function(b){return !/mnexit|mnfs|mnturn/.test(b.className)&&getComputedStyle(b).display!=='none'}),n=L.length,per=(n===4||n>6)?4:n<3?n||1:3,r=n%per;L.forEach(function(b,k){b.style.setProperty('--sp',r&&k>=n-r?12/r:12/per)})}}
 D.addEventListener('click',function(){setTimeout(fitm,0);setTimeout(fitm,60)},true);
