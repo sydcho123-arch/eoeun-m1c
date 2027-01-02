@@ -2432,7 +2432,7 @@ function tileTex(T,c1,c2){var cv=document.createElement('canvas');cv.width=cv.he
  var t=new T.CanvasTexture(cv);t.wrapS=t.wrapT=T.RepeatWrapping;if(T.sRGBEncoding)t.encoding=T.sRGBEncoding;return t}
 function textSprite(T,txt,bg,fg,scale){var cv=document.createElement('canvas'),g=cv.getContext('2d');g.font='900 44px sans-serif';var w=Math.ceil(g.measureText(txt).width)+40;cv.width=w;cv.height=72;g.font='900 44px sans-serif';
  g.fillStyle=bg||'rgba(0,0,0,.6)';g.beginPath();g.roundRect?g.roundRect(0,0,w,72,30):g.rect(0,0,w,72);g.fill();g.fillStyle=fg||'#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,w/2,38);
- var t=new T.CanvasTexture(cv);if(T.sRGBEncoding)t.encoding=T.sRGBEncoding;var s=new T.Sprite(new T.SpriteMaterial({map:t,depthTest:false,transparent:true}));s.renderOrder=999;var k=scale||1;s.scale.set(w/72*.9*k,.9*k,1);return s}
+ var t=new T.CanvasTexture(cv);if(T.sRGBEncoding)t.encoding=T.sRGBEncoding;var s=new T.Sprite(new T.SpriteMaterial({map:t,depthTest:false,transparent:true}));s.renderOrder=999;s.userData.ts=1;var k=scale||1;s.scale.set(w/72*.9*k,.9*k,1);return s}
 /* ===== 엔진 ===== */
 W3.start=function(T,m,cfg){
  try{if(T.ColorManagement){if('enabled' in T.ColorManagement)T.ColorManagement.enabled=true;else T.ColorManagement.legacyMode=false}}catch(e){}
@@ -2498,6 +2498,9 @@ W3.start=function(T,m,cfg){
   /* 충돌 상자(회전 반영 근사) */
   var c=Math.abs(Math.cos(rot||0)),sn=Math.abs(Math.sin(rot||0)),hw=(w*c+d*sn)/2+.25,hd=(w*sn+d*c)/2+.25;BOX.push([x-hw,x+hw,z-hd,z+hd]);
   var fx=x+Math.sin(rot||0)*(d/2+1.3),fz=z+Math.cos(rot||0)*(d/2+1.3);return{g:g,door:[fx,fz]}};
+ var kpV=null,kpL=[],kpN=0;function keepIn(){try{if(kpN--<=0){kpN=45;kpL=sc.children.filter(function(o){return o.isSprite&&o.userData.ts})}if(!kpL.length)return;if(!kpV)kpV=new T.Vector3();cam.updateMatrixWorld();
+   var tn=Math.tan(cam.fov*Math.PI/360)*cam.aspect;for(var i=0;i<kpL.length;i++){var s=kpL[i];if(!s.visible)continue;kpV.copy(s.position).applyMatrix4(cam.matrixWorldInverse);if(kpV.z>-.5){s.center.x=.5;continue}
+    var H=-kpV.z*tn,M=H*.97,h=s.scale.x/2,x=kpV.x,d=0,r=Math.abs(x)/H,o=r>1.25?Math.max(0,1-(r-1.25)/.2):1,u=s.userData;/* 물건이 화면 밖으로 꽤 나가면 잘리지 않고 옅어짐 */if(o<1||u.ko!=null){if(u.ko==null)u.ko=s.material.opacity;s.material.opacity=u.ko*o;if(o===1)u.ko=null}if(h>=M)d=-x;else if(x+h>M)d=M-x-h;else if(x-h<-M)d=h-M-x;s.center.x=.5-d/s.scale.x}}catch(e){}}
  API.trigger=function(x,z,r,label,fn,marker){var t={x:x,z:z,r:r,label:label,fn:fn};TRIG.push(t);
   if(marker!==false){var s=textSprite(T,label,'rgba(255,243,208,.95)','#4a2e08',1.1);s.position.set(x,3.2,z);sc.add(s);var ar=add(new T.Mesh(new T.ConeGeometry(.35,.7,4),new T.MeshBasicMaterial({color:0xffd84a})),false);ar.rotation.x=Math.PI;ar.position.set(x,2.2,z);ANIM.push(function(t){ar.position.y=2.2+Math.sin(t/300)*.25;ar.rotation.y+=.03})}return t};
  API.box=function(w,h,d,x,y,z,c,col,ry){var o=add(new T.Mesh(new T.BoxGeometry(w,h,d),std(c)));o.position.set(x,y,z);if(ry)o.rotation.y=ry;if(col){var cs=Math.abs(Math.cos(ry||0)),sn=Math.abs(Math.sin(ry||0)),hw=(w*cs+d*sn)/2,hd=(w*sn+d*cs)/2;BOX.push([x-hw,x+hw,z-hd,z+hd])}return o};
@@ -2572,7 +2575,7 @@ W3.start=function(T,m,cfg){
   if(nt){actHide=0;if(nt!==curT){curT=nt;if(act._lb!==nt.label){act._lb=nt.label;act.textContent='';act.innerHTML=nt.label}act.hidden=false}}
   else if(curT){if(!actHide)actHide=t+500;else if(t>actHide){curT=null;actHide=0;act.hidden=true}}
   /* 11-26 끊김 개선: 그림자는 두 프레임에 한 번(축제 군중은 원래대로 세 프레임에 한 번) */if(st.zone!=='pz'){st.sf=(st.sf||0)+1;ren.shadowMap.autoUpdate=false;if(st.sf%(window.__warLo?5:2)===0)ren.shadowMap.needsUpdate=true}
-  ren.render(sc,cam);if(!st.f1){st.f1=1;console.log('W3 first frame ms',performance.now()-_t0)}})(last);
+  /* 2027-01-02 16:12 선생님 사진: 「석판 살펴보기 (골렘의 시련)」처럼 긴 안내 글이 화면 밖으로 잘리던 것 → 글만 화면 안으로 옮겨 그림(자리·카메라는 그대로) */keepIn();ren.render(sc,cam);if(!st.f1){st.f1=1;console.log('W3 first frame ms',performance.now()-_t0)}})(last);
  st.P=P;st.API=API;st.cam=cam;st.cv=cv;st.hero=hero;st.T=T;st.sc=sc;st.swapHero=function(){var nh=CH.hero3d(T,CH.walkCh?CH.walkCh():CH.heroCh?CH.heroCh():X().st().ch);try{var nt=textSprite(T,(CH.walkNm&&CH.walkNm())||X().st().nm||'나','rgba(30,30,40,.7)','#fff',.8);nt.position.copy(tag.position);sc.remove(tag);tag=nt;sc.add(tag)}catch(e){}nh.scale.setScalar(1.15);nh.traverse(function(o){if(o.isMesh)o.castShadow=true});nh.rotation.y=hero.rotation.y;nh.position.copy(hero.position);sc.remove(hero);hero=nh;sc.add(hero);st.hero=hero};return st};
 function X(){return window.__CHX}
 })();
